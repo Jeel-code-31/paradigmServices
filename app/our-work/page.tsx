@@ -1,482 +1,310 @@
 "use client";
 
-import { useState, useEffect, ReactNode } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, X } from "lucide-react";
+import { 
+  Building2, 
+  Clock, 
+  Coins, 
+  Maximize2, 
+  CheckCircle2, 
+  ArrowRight, 
+  X,
+  Factory,
+  Sparkles
+} from "lucide-react";
+import Link from "next/link";
 
-// Theme Colors
-const COLORS = {
-  primary: "#1A3013", // Deep Forest Green
-  accent: "#1A3013",  // Updated to Forest Green for structural harmony
-  bgSecondary: "#F4F6F0"
-};
-
-// Define the structure for a Client Project
-type ClientProject = {
+interface Project {
   id: string;
+  client: string;
+  location: string;
   category: string;
-  title: string;
-  description: string | ReactNode;
-  Highlight?: string | ReactNode;
-  featuredImage: string;
-  gallery: { id: number; src: string; alt: string }[];
-};
+  cost?: string;
+  area?: string;
+  duration?: string;
+  img: string;
+  summary: string;
+  highlights: string[];
+}
 
-// Sample Data for Multiple Clients
-const clientProjects: ClientProject[] = [
+const featuredProjects: Project[] = [
   {
-    id: "project-1",
-    category: "Client-1",
-    title: "Bikaji Foods, Bikaner",
-    description: (
-      <>
-        Project Cost: 140 cr. (Appx)
-        <br />
-        Total Build up area: 5.5 Lakh sq.ft.
-        <br />
-        Project Duration: 2 Years
-      </>
-    ),
-    Highlight: (
-      <>
-        16 snacks lines (Phase 1) with throughout planned for 480 TPD
-        <br />
-        Plant Designed to meet US FDA and global food safety- BRC Standards.<br />
-        Scope involved in equipment selection, Process engineering, Layouting, Utility designing.<br/>
-        1Cr.Kcal Thermic fluid heaters, 4 MVA installed power,100%DG Backup.<br/>
-        HVAC-1000 TR of Air conditioning with RH Control in Packaging Areas, 2 Stage Cooling(Over 2 L CFM) Systems rest of the areas.
-      </>
-    ),
-    featuredImage: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80",
-    gallery: [
-      { id: 1, src: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80", alt: "Lab testing facility" },
-      { id: 2, src: "https://images.unsplash.com/photo-1531973576160-7125cd663d86?auto=format&fit=crop&q=80", alt: "Factory floor automation" },
-      { id: 3, src: "https://images.unsplash.com/photo-1664575602276-acd073f104c1?auto=format&fit=crop&q=80", alt: "Quality control checks" },
+    id: "bikaji-bikaner",
+    client: "Bikaji Foods",
+    location: "Bikaner, Rajasthan",
+    category: "Snack Foods & Sweets",
+    cost: "140 Cr. (Appx)",
+    area: "5.5 Lakh Sq. ft.",
+    duration: "2 Years",
+    img: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=800",
+    summary: "Complete factory planning, EPCM and utility engineering for a mega snacks manufacturing complex designed to meet US FDA and BRC Global Standards.",
+    highlights: [
+      "16 snacks lines (Phase I) with throughput planned for 480 TPD",
+      "Plant designed to meet US FDA and Global food safety – BRC Standards",
+      "Scope involved equipment selection, process engineering, layouting, and utility designing",
+      "1 Cr. Kcal thermic fluid heaters, 4 MVA installed power, 100% DG backup",
+      "HVAC: 1000 TR of Air conditioning with RH control in packaging areas, 2 stage cooling (over 2 L CFM) systems in rest of the areas"
     ]
   },
   {
-    id: "project-2",
-    category: "Client-2",
-    title: "Haldiram's , Nagpur",
-    description: (
-      <>
-        Project Cost: 80 cr. (Appx)<br />
-        Total Build up area: 3.5 Lakh sq.ft.<br />
-        Project Duration: 1.5 Years
-      </>
-    ),
-    Highlight: (
-      <>
-        Multiple Lines with throughout planned for 300+ TPD<br />
-        Plant designed to meet global food safety standards.<br />
-        Invloved in process automation,utility designing and commissioning.<br/>
-        2.5 Cr Kcal thermic fluid heaters.<br/>
-        HVAC Using Waste heat in VAM Chillers for air conditioning with Rh control in Packaging areas.<br/>
-        Packaging automation with robotic palletization and ASAS for @8000 Pallets location
-      </>
-    ),
-    featuredImage: "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&q=80",
-    gallery: [
-      { id: 1, src: "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&q=80", alt: "Clean room research" },
-      { id: 2, src: "https://images.unsplash.com/photo-1579165466741-7f35e4755660?auto=format&fit=crop&q=80", alt: "Scientific analysis" },
-      { id: 3, src: "https://images.unsplash.com/photo-1582719478250-c89402617687?auto=format&fit=crop&q=80", alt: "Data monitoring" },
+    id: "haldirams-nagpur",
+    client: "Haldirams",
+    location: "Nagpur, Maharashtra",
+    category: "Traditional & Western Snacks",
+    cost: "80 Cr. (Appx)",
+    area: "3.5 Lakh Sq. ft.",
+    duration: "1.5 Years",
+    img: "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&q=80&w=800",
+    summary: "High-capacity facility integration with waste-heat HVAC absorption chillers and automated robotic palletization.",
+    highlights: [
+      "Multiple lines with throughput planned for 300+ TPD",
+      "Plant designed to meet Global food safety standards",
+      "Involved in process automation, utility designing, and commissioning",
+      "2.5 Cr. Kcal thermic fluid heaters",
+      "HVAC using waste heat in VAM chillers for Air conditioning with RH control in packaging areas",
+      "Packaging automation with robotic palletization and ASRS for ~8,000 pallet locations"
     ]
   },
   {
-    id: "project-3",
-    category: "Client-3",
-    title: "Global Gourmet",
-    description: (
-      <>
-      </>
-    ),
-    Highlight: (
-      <>
-        Global benchmark in Global Frozen food business<br />
-        Designing of the factory as per international Standards/ Legislations, customer requirements and COPs-equipment selection, lay outing<br />
-        Equipped with state-of-the-art infrastructure and latest processing technology.<br/>
-        Got the US FDA approval, EU, BRC Certification(A) With-in 3 Months of commissioning. Currently Certified for A+.<br/>
-        Got approval from the TESCO-UK, -one of the first India company to get so for frozen in 3P-currently tesco Blue Certified.<br/>
-        Got Approval from other customers like Trader Joes, Pillsbury, Brakes Brothers,      
-      </>
-    ),
-    featuredImage: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&q=80",
-    gallery: [
-      { id: 1, src: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&q=80", alt: "Team collaboration" },
-      { id: 2, src: "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&q=80", alt: "Campus exterior blueprint" },
-      { id: 3, src: "https://images.unsplash.com/photo-1464938050520-ef2270bb8ce8?auto=format&fit=crop&q=80", alt: "Sustainable processing" },
+    id: "global-gourmet",
+    client: "Global Gourmet",
+    location: "Gujarat, India",
+    category: "Frozen Foods & Export RTS",
+    cost: "State-of-the-art facility",
+    area: "Integrated Food Park",
+    duration: "Fast-track execution",
+    img: "https://images.unsplash.com/photo-1584438784894-089d6a62b8fa?auto=format&fit=crop&q=80&w=800",
+    summary: "Global benchmark in global frozen food business, achieving rapid international approvals from US FDA, EU, and UK retailers.",
+    highlights: [
+      "Global benchmark in Global Frozen food business",
+      "Designing of the factory as per international standards / legislations, customer requirements and COPs – equipment selection, layouting",
+      "Equipped with state-of-the-art infrastructure and latest processing technology",
+      "Achieved US FDA approval, EU approval, and BRC Certification (Grade A) within 3 months of commissioning (currently certified for A+)",
+      "Received approval from TESCO-UK (one of the first Indian companies to get so for frozen in 3P — currently Tesco Blue Certified)",
+      "Approved by leading international customers including Trader Joe's, Pillsbury, and Brakes Brothers"
     ]
   },
   {
-    id: "project-4",
-    category: "Client-4",
-    title: "Everest Spices, Mumbai",
-    description: (
-      <>
-      Project cost: 80 cr.(appx).<br/>
-      Total built up area: 1.2 lakh sq. ft.<br/>
-      Project Duration:2.0 Years.<br/>
-      </>
-    ),
-    Highlight: (
-      <>
-        Production capacity-100 MT/Day of blended Species.<br />
-        Involved in technology selection, pnat design, utility designing.<br />
-        Sate-of-the-art infrastucture- Grinding, blending and automatic recipe management.<br/>
-        Facility made to comoly with international standards & productivity<br/>
-        High speed packaging lines, cryogenic grinding of high quality species.
-      </>
-    ),
-    featuredImage: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&q=80",
-    gallery: [
-      { id: 1, src: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&q=80", alt: "Team collaboration" },
-      { id: 2, src: "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&q=80", alt: "Campus exterior blueprint" },
-      { id: 3, src: "https://images.unsplash.com/photo-1464938050520-ef2270bb8ce8?auto=format&fit=crop&q=80", alt: "Sustainable processing" },
+    id: "everest-mumbai",
+    client: "Everest Spices",
+    location: "Mumbai, Maharashtra",
+    category: "Spices & Seasonings",
+    cost: "80 Cr. (Appx)",
+    area: "1.2 Lakh Sq. ft.",
+    duration: "2.0 Years",
+    img: "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&q=80&w=800",
+    summary: "Advanced spices blending facility incorporating cryogenic grinding, automatic recipe management, and high-speed packaging.",
+    highlights: [
+      "Production capacity: 100 MT/day of blended spices",
+      "Involved in technology selection, plant design, and utility designing",
+      "State-of-the-art infrastructure: grinding, blending, and automatic recipe management",
+      "Facility engineered to comply with international food safety standards & high productivity",
+      "High-speed packaging lines and cryogenic grinding for high-quality spice volatiles preservation"
     ]
   },
   {
-    id: "project-5",
-    category: "Client-5",
-    title: "Everest Spices, Umergaon, Gujarat",
-    description: (
-      <>
-        Project Cost: 120 cr. (Appx)<br />
-        Total Build up area: 2.5 Lakh sq.ft.<br />
-        Project Duration: 1.5 Years
-      </>
-    ),
-    Highlight: (
-      <>
-        Infrastructure designed for 400 MT/day blended Spices.<br />
-        Design objective is major reduction is major reduction.<br />
-        Invovled in process Engineering, Technology Selection, Utility Engineering, Project Management.<br/>
-        High throughout grinding lines with recipe automation, esting lab.<br/>
-        Automatic Storage & Retrieval Systems (ASRS) for raw materials for 2000 pallet & finished goods, Packaging materials for 9000 pallet locations.<br/>
-      </>
-    ),
-    featuredImage: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&q=80",
-    gallery: [
-      { id: 1, src: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&q=80", alt: "Team collaboration" },
-      { id: 2, src: "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&q=80", alt: "Campus exterior blueprint" },
-      { id: 3, src: "https://images.unsplash.com/photo-1464938050520-ef2270bb8ce8?auto=format&fit=crop&q=80", alt: "Sustainable processing" },
+    id: "everest-umergaon",
+    client: "Everest Spices",
+    location: "Umergaon, Gujarat",
+    category: "Mega Spice Processing Complex",
+    cost: "120 Cr. (Appx)",
+    area: "2.5 Lakh Sq. ft.",
+    duration: "1.5 Years",
+    img: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&q=80&w=800",
+    summary: "Next-generation spice manufacturing hub with 400 MT/day capacity, substantial manpower reduction, and multi-tier ASRS automation.",
+    highlights: [
+      "Infrastructure designed for 400 MT/day blended spices",
+      "Primary design objective: major reduction in manpower through intelligent material handling",
+      "Involved in process engineering, technology selection, utility engineering, and project management",
+      "High-throughput grinding lines with recipe automation and in-house analytical testing laboratory",
+      "Automatic Storage & Retrieval Systems (ASRS) for raw materials (2,000 pallets) and finished goods/packaging materials (9,000 pallet locations)"
     ]
-  },
-  {
-    id: "project-6",
-    category: "Client-6",
-    title: "Haldiram Maples More",
-    description: (
-      <>
-      </>
-    ),
-    Highlight: (
-      <>
-      </>
-    ),
-    featuredImage: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&q=80",
-    gallery: [
-      { id: 1, src: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&q=80", alt: "Team collaboration" },
-      { id: 2, src: "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&q=80", alt: "Campus exterior blueprint" },
-      { id: 3, src: "https://images.unsplash.com/photo-1464938050520-ef2270bb8ce8?auto=format&fit=crop&q=80", alt: "Sustainable processing" },
-    ]
-  },
-  {
-    id: "project-7",
-    category: "Client-7",
-    title: "Haldiram Delhi",
-    description: (
-      <>
-      </>
-    ),
-    Highlight: (
-      <>
-      </>
-    ),
-    featuredImage: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&q=80",
-    gallery: [
-      { id: 1, src: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&q=80", alt: "Team collaboration" },
-      { id: 2, src: "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&q=80", alt: "Campus exterior blueprint" },
-      { id: 3, src: "https://images.unsplash.com/photo-1464938050520-ef2270bb8ce8?auto=format&fit=crop&q=80", alt: "Sustainable processing" },
-    ]
-  },
-  {
-    id: "project-8",
-    category: "Client-8",
-    title: "Bikaji Bakery Bangalore",
-    description: (
-      <>
-      </>
-    ),
-    Highlight: (
-      <>
-      </>
-    ),
-    featuredImage: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&q=80",
-    gallery: [
-      { id: 1, src: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&q=80", alt: "Team collaboration" },
-      { id: 2, src: "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&q=80", alt: "Campus exterior blueprint" },
-      { id: 3, src: "https://images.unsplash.com/photo-1464938050520-ef2270bb8ce8?auto=format&fit=crop&q=80", alt: "Sustainable processing" },
-    ]
-  },
-  {
-    id: "project-9",
-    category: "Client-9",
-    title: "Capital Foods Banglore",
-    description: (
-      <>
-      </>
-    ),
-    Highlight: (
-      <>
-      </>
-    ),
-    featuredImage: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&q=80",
-    gallery: [
-      { id: 1, src: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&q=80", alt: "Team collaboration" },
-      { id: 2, src: "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&q=80", alt: "Campus exterior blueprint" },
-      { id: 3, src: "https://images.unsplash.com/photo-1464938050520-ef2270bb8ce8?auto=format&fit=crop&q=80", alt: "Sustainable processing" },
-    ]
-  },
-  {
-    id: "project-10",
-    category: "Client-10",
-    title: "Organic India Lucknow",
-    description: (
-      <>
-      </>
-    ),
-    Highlight: (
-      <>
-      </>
-    ),
-    featuredImage: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&q=80",
-    gallery: [
-      { id: 1, src: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&q=80", alt: "Team collaboration" },
-      { id: 2, src: "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&q=80", alt: "Campus exterior blueprint" },
-      { id: 3, src: "https://images.unsplash.com/photo-1464938050520-ef2270bb8ce8?auto=format&fit=crop&q=80", alt: "Sustainable processing" },
-    ]
-  },
-  {
-    id: "project-11",
-    category: "Client-11",
-    title: "Laxmi Snacks",
-    description: (
-      <>
-      </>
-    ),
-    Highlight: (
-      <>
-      </>
-    ),
-    featuredImage: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&q=80",
-    gallery: [
-      { id: 1, src: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&q=80", alt: "Team collaboration" },
-      { id: 2, src: "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&q=80", alt: "Campus exterior blueprint" },
-      { id: 3, src: "https://images.unsplash.com/photo-1464938050520-ef2270bb8ce8?auto=format&fit=crop&q=80", alt: "Sustainable processing" },
-    ]
-  }, 
-  {
-    id: "project-12",
-    category: "Client-12",
-    title: "Chitale Foods",
-    description: (
-      <>
-      </>
-    ),
-    Highlight: (
-      <>
-      </>
-    ),
-    featuredImage: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&q=80",
-    gallery: [
-      { id: 1, src: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&q=80", alt: "Team collaboration" },
-      { id: 2, src: "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&q=80", alt: "Campus exterior blueprint" },
-      { id: 3, src: "https://images.unsplash.com/photo-1464938050520-ef2270bb8ce8?auto=format&fit=crop&q=80", alt: "Sustainable processing" },
-    ]
-  },
+  }
 ];
 
-export default function OurWork() {
-  const [selectedProject, setSelectedProject] = useState<ClientProject | null>(null);
+const additionalProjects = [
+  { name: "Haldiram Maples More", detail: "Snacks & savouries production facility" },
+  { name: "Haldiram Delhi", detail: "Confectionery & modern food processing units" },
+  { name: "Bikaji Bakery Bangalore", detail: "Modern commercial bakery plant infrastructure" },
+  { name: "Capital Foods Nahuli", detail: "Ching's Secret sauces, noodles & condiments plant" },
+  { name: "Organic India Lucknow", detail: "Certified organic tea, infusions & herbal processing facility" },
+  { name: "Laxmi Snacks", detail: "Extruded snacks & high-speed packaging modernization" },
+  { name: "Chitale Foods", detail: "Dairy processing & traditional food products facility" }
+];
 
-  // Prevent background scrolling when gallery is open
-  useEffect(() => {
-    if (selectedProject) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "unset";
-    }
-    return () => { document.body.style.overflow = "unset"; };
-  }, [selectedProject]);
+export default function OurWorkPage() {
+  const [activeProject, setActiveProject] = useState<Project | null>(null);
 
   return (
-    <main className="min-h-screen bg-white text-[#1A3013]">
-      
-      {/* HEADER */}
-      <section className="relative overflow-hidden pt-20 pb-12">
-        <div className="absolute inset-x-1/2 -top-10 h-36 w-36 -translate-x-1/2 rounded-full bg-[#1A3013]/5 blur-3xl" />
-        <div className="relative max-w-4xl mx-auto px-6 text-center">
-          <div className="inline-flex items-center justify-center gap-3 mb-6">
-            <span className="block h-[2px] w-12 rounded-full bg-[#1A3013]" />
-            <span style={{ color: COLORS.primary }} className="text-sm uppercase tracking-[0.2em] font-bold leading-normal">
-              Our Work
+    <div className="min-h-screen bg-white font-afaca pt-4 pb-24 text-[#1A3013]">
+      <main className="max-w-7xl mx-auto px-6 lg:px-12">
+        
+        {/* HERO */}
+        <section className="py-20 md:py-28 text-center max-w-4xl mx-auto space-y-6 border-b border-black/5">
+          <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+            <span className="text-xs font-mono font-bold tracking-[0.25em] text-[#1A3013] uppercase block mb-3">
+              PAGE 10 • Track Record & Projects
             </span>
-            <span className="block h-[2px] w-12 rounded-full bg-[#1A3013]" />
+            <h1 className="text-4xl sm:text-6xl md:text-7xl font-black text-[#1A3013] uppercase leading-none tracking-tighter font-black">
+              Our Work.
+            </h1>
+            <div className="w-24 h-1.5 bg-[#1A3013] mx-auto mt-4 rounded-full" />
+            <p className="mt-6 text-xl sm:text-2xl font-bold text-gray-800 leading-snug">
+              Over 500 consulting and engineering assignments delivered across two decades.
+            </p>
+            <p className="text-base sm:text-lg text-gray-650 leading-relaxed max-w-3xl mx-auto">
+              We partner with industry leaders to design, build, and modernize world-class manufacturing plants that set global benchmarks in hygiene, productivity, and engineering precision.
+            </p>
+          </motion.div>
+        </section>
+
+        {/* FEATURED CASE STUDIES */}
+        <section className="py-20 space-y-16 border-b border-black/5">
+          <div className="mb-8">
+            <span className="text-xs font-mono font-bold tracking-[0.25em] text-[#1A3013] uppercase block mb-2">
+              Signature Projects
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-black text-[#1A3013] uppercase tracking-tight font-black">
+              Featured Manufacturing Facilities
+            </h2>
+            <div className="w-16 h-1 bg-[#1A3013] mt-3 rounded-full" />
           </div>
-          <h2 style={{ color: COLORS.primary }} className="text-4xl md:text-5xl font-black mb-6 leading-none tracking-tight break-words uppercase">
-            Our Clients & Impact
-          </h2>
-          <p className="max-w-3xl font-afaca mx-auto text-lg md:text-xl text-gray-600/90 leading-relaxed break-words">
-            Explore how our multidisciplinary teams have partnered with global brands across diverse sectors to deliver technical, regulatory, and operational excellence.
-          </p>
-        </div>
-      </section>
 
-      {/* CLIENT PROJECTS LIST */}
-      <section className="max-w-7xl mx-auto px-6 pb-20 lg:pb-32 space-y-16 lg:space-y-24">
-        {clientProjects.map((project, index) => {
-          const isImageLeft = index % 2 !== 0;
-
-          return (
-            <motion.div 
-              key={project.id} 
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.1 }}
-              transition={{ duration: 0.7 }}
-              className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center rounded-3xl bg-gray-50 border-[2px] border-[#1A3013] p-6 lg:p-10 relative overflow-hidden shadow-[0_15px_30px_rgba(0,0,0,0.02)] hover:shadow-xl transition-shadow duration-300"
-            >
-              <div className="absolute top-0 right-0 w-64 h-64 bg-[#1A3013]/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/4 pointer-events-none" />
-
-              {/* TEXT CONTENT */}
-              <div className={`order-2 z-10 ${isImageLeft ? 'lg:order-2' : 'lg:order-1'} break-words flex flex-col items-start`}>
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="h-[2px] w-8 bg-[#1A3013]" />
-                  <span className="font-bold uppercase tracking-widest text-sm text-[#1A3013] leading-normal">
-                    {project.category}
-                  </span>
-                </div>
-                
-                <h3 className="text-[#1A3013] text-3xl md:text-4xl font-black mb-6 leading-tight tracking-tight uppercase">
-                  {project.title}
-                </h3>
-
-                <button 
-                  onClick={() => setSelectedProject(project)}
-                  style={{ backgroundColor: COLORS.primary }}
-                  className="group inline-flex items-center gap-3 rounded-full px-8 py-4 font-afaca font-bold text-white shadow-md transition-all duration-300 hover:bg-black hover:scale-[1.02] shrink-0"
-                >
-                  <span className="leading-normal">See More Details</span>
-                  <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform shrink-0" />
-                </button>
-              </div>
-
-              {/* FEATURED IMAGE */}
-              <div className={`order-1 relative h-64 sm:h-80 lg:h-[400px] w-full z-10 ${isImageLeft ? 'lg:order-1' : 'lg:order-2'}`}>
-                <div className="relative w-full h-full overflow-hidden rounded-2xl cursor-pointer border border-[#1A3013]/10 shadow-md" onClick={() => setSelectedProject(project)}>
-                  <div className="absolute inset-0 bg-black/5 hover:bg-transparent transition-colors z-10" />
-                  <img 
-                    src={project.featuredImage} 
-                    alt={project.title} 
-                    loading="lazy"
-                    decoding="async"
-                    className="object-cover w-full h-full hover:scale-105 transition-transform duration-700"
-                  />
-                </div>
-              </div>
-
-            </motion.div>
-          );
-        })}
-      </section>
-
-      {/* ========================================
-        DYNAMIC FULL SCREEN GALLERY MODAL
-        ========================================
-      */}
-      <AnimatePresence>
-        {selectedProject && (
-          <motion.div 
-            initial={{ opacity: 0, y: 50, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 20, scale: 0.98 }}
-            transition={{ 
-              type: "spring", 
-              stiffness: 260, 
-              damping: 25 
-            }}
-            style={{ willChange: "opacity, transform" }}
-            className="fixed inset-0 z-50 bg-white overflow-y-auto w-full min-h-screen text-[#1A3013]"
-          >
-            {/* Close Button Header */}
-            <div className="sticky top-0 bg-white/90 backdrop-blur-md z-20 border-b border-gray-100 px-6 py-4 flex justify-between items-center">
-              <span className="font-bold tracking-widest uppercase text-sm flex items-center gap-2 text-[#1A3013] break-words leading-tight">
-                <span className="hidden sm:inline">Project Gallery:</span> {selectedProject.category}
-              </span>
-              <button 
-                onClick={() => setSelectedProject(null)}
-                className="p-2 bg-gray-100 rounded-full hover:bg-red-50 hover:text-red-600 transition-colors shrink-0"
-                aria-label="Close Gallery"
+          <div className="space-y-12">
+            {featuredProjects.map((project, idx) => (
+              <motion.article 
+                key={project.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: idx * 0.1 }}
+                className="bg-white rounded-3xl border-2 border-black/10 hover:border-[#1A3013] overflow-hidden transition-all duration-300 shadow-sm hover:shadow-2xl flex flex-col lg:flex-row"
               >
-                <X size={24} className="text-[#1A3013] hover:text-current shrink-0" />
-              </button>
-            </div>
-
-            <div className="max-w-[1400px] mx-auto px-6 py-12 lg:py-16">
-              
-              {/* Dynamic Image Grid */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 mb-16 lg:mb-24">
-                {selectedProject.gallery.map((img, idx) => (
-                  <div 
-                    key={img.id} 
-                    className={`${idx === 0 ? 'md:col-span-2 aspect-[21/9]' : 'aspect-[4/3]'} w-full overflow-hidden rounded-2xl bg-gray-50 border border-black/5 shadow-md`}
-                  >
-                    <img 
-                      src={img.src} 
-                      alt={img.alt} 
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
-                    />
+                <div className="lg:w-2/5 relative min-h-[300px] lg:min-h-full bg-gray-100">
+                  <img 
+                    src={project.img} 
+                    alt={project.client}
+                    className="w-full h-full object-cover" 
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent lg:hidden" />
+                  <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider text-[#1A3013]">
+                    {project.category}
                   </div>
-                ))}
-              </div>
-
-              {/* Dynamic Modal Text */}
-              <div className="max-w-4xl mx-auto text-center break-words flex flex-col items-center">
-                <h3 className="text-3xl md:text-5xl font-black mb-6 uppercase tracking-tight leading-none text-[#1A3013]">
-                  {selectedProject.title}
-                </h3>
-                
-                <div className="font-afaca text-lg md:text-xl text-gray-700 mb-6 leading-relaxed w-full">
-                  {selectedProject.description}
                 </div>
 
-                {/* Conditional Rendering for Highlights */}
-                {selectedProject.Highlight && (
-                  <div className="font-afaca text-lg md:text-xl text-gray-700 p-6 rounded-2xl bg-gray-50 border-2 border-[#1A3013] text-left mt-4 w-full">
-                    <span className="font-black block mb-3 text-[#1A3013] uppercase tracking-wide leading-tight">Project Highlights:</span>
-                    <div className="leading-relaxed">
-                      {selectedProject.Highlight}
+                <div className="lg:w-3/5 p-8 md:p-12 flex flex-col justify-between space-y-6">
+                  <div>
+                    <span className="text-xs font-mono font-bold text-gray-400 uppercase tracking-widest block mb-1">
+                      Case Study 0{idx + 1} • {project.location}
+                    </span>
+                    <h3 className="text-3xl font-black text-[#1A3013] uppercase tracking-tight font-black mb-4">
+                      {project.client}
+                    </h3>
+
+                    {/* METRICS ROW */}
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 p-4 rounded-2xl bg-[#f8faf5] border border-black/5 mb-6">
+                      {project.cost && (
+                        <div>
+                          <span className="text-[11px] font-mono text-gray-500 uppercase tracking-wider block">Project Cost</span>
+                          <span className="text-sm sm:text-base font-black text-[#1A3013]">{project.cost}</span>
+                        </div>
+                      )}
+                      {project.area && (
+                        <div>
+                          <span className="text-[11px] font-mono text-gray-500 uppercase tracking-wider block">Built-up Area</span>
+                          <span className="text-sm sm:text-base font-black text-[#1A3013]">{project.area}</span>
+                        </div>
+                      )}
+                      {project.duration && (
+                        <div>
+                          <span className="text-[11px] font-mono text-gray-500 uppercase tracking-wider block">Duration</span>
+                          <span className="text-sm sm:text-base font-black text-[#1A3013]">{project.duration}</span>
+                        </div>
+                      )}
+                    </div>
+
+                    <p className="text-base text-gray-750 font-medium mb-6">
+                      {project.summary}
+                    </p>
+
+                    <div>
+                      <h4 className="text-xs font-mono font-bold uppercase tracking-widest text-gray-400 mb-3">
+                        Project Highlights:
+                      </h4>
+                      <ul className="space-y-2">
+                        {project.highlights.map((h, hIdx) => (
+                          <li key={hIdx} className="flex items-start gap-2.5 text-xs sm:text-sm text-gray-700">
+                            <CheckCircle2 className="w-4 h-4 text-[#1A3013] shrink-0 mt-0.5" />
+                            <span>{h}</span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
                   </div>
-                )}
-              </div>
+                </div>
+              </motion.article>
+            ))}
+          </div>
+        </section>
 
-              {/* Bottom Close Button */}
-              <div className="mt-16 text-center pb-12">
-                <button 
-                  onClick={() => setSelectedProject(null)}
-                  className="px-10 py-4 rounded-full font-bold uppercase tracking-widest text-sm text-white transition-transform hover:scale-105 shrink-0 bg-[#1A3013] hover:bg-black shadow-md"
-                >
-                  Back to All Projects
-                </button>
-              </div>
+        {/* ADDITIONAL KEY PROJECTS */}
+        <section className="py-20 border-b border-black/5">
+          <div className="mb-12">
+            <span className="text-xs font-mono font-bold tracking-[0.25em] text-[#1A3013] uppercase block mb-2">
+              Broad Portfolio
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-black text-[#1A3013] uppercase tracking-tight font-black">
+              Additional Landmark Projects
+            </h2>
+            <div className="w-16 h-1 bg-[#1A3013] mt-3 rounded-full" />
+          </div>
 
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {additionalProjects.map((p, idx) => (
+              <div 
+                key={p.name}
+                className="bg-[#fbfcf9] p-6 rounded-2xl border border-black/10 hover:border-[#1A3013] transition-all flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center gap-2 mb-2">
+                    <Factory className="w-5 h-5 text-[#1A3013]" />
+                    <span className="text-xs font-mono font-bold text-gray-400 uppercase">Project 0{idx + 1}</span>
+                  </div>
+                  <h3 className="text-xl font-black text-[#1A3013] uppercase tracking-tight font-black mb-2">
+                    {p.name}
+                  </h3>
+                  <p className="text-sm text-gray-650">
+                    {p.detail}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* CTA */}
+        <section className="py-16 text-center">
+          <div className="bg-[#1A3013] text-white p-10 md:p-14 rounded-3xl max-w-4xl mx-auto space-y-4">
+            <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tight font-black">
+              Ready to create your next landmark facility?
+            </h2>
+            <p className="text-white/80 text-sm sm:text-base max-w-2xl mx-auto">
+              Our team brings two decades of hands-on EPCM execution and commissioning expertise to your project.
+            </p>
+            <div className="pt-4">
+              <Link
+                href="/contact-us"
+                className="inline-flex items-center gap-2 bg-white text-[#1A3013] px-8 py-3.5 rounded-xl font-bold uppercase tracking-wider text-xs hover:bg-gray-100 transition-colors shadow-lg"
+              >
+                <span>Discuss Your Project Scope</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </main>
+          </div>
+        </section>
+
+      </main>
+    </div>
   );
 }

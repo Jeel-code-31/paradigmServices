@@ -8,5 +8,5 @@ export default function ArticlesLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return children;
+  return <>{children}</>;
 }

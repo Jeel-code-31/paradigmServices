@@ -1,249 +1,244 @@
 "use client";
 
-import { motion, AnimatePresence, useScroll, useSpring, useTransform } from "framer-motion";
-import React, { useState, useEffect, useRef } from "react";
-import {
-  Search, Users, FileText, ShieldCheck,
-  ChevronRight, X, Zap, Target,
-  TrendingUp, GraduationCap, ClipboardCheck,
-  Plus, ArrowRight, Award, Globe, Scale,
-  BookOpen, Landmark, Cpu
+import { motion } from "framer-motion";
+import React from "react";
+import { 
+  Cpu, 
+  TrendingUp, 
+  CheckCircle2, 
+  ArrowRight,
+  Zap,
+  Target,
+  BarChart3,
+  Layers,
+  Users,
+  Repeat
 } from "lucide-react";
 import Link from "next/link";
 
-interface Service {
-  id: string;
-  title: string;
-  subtitle: string;
-  shortDesc: string;
-  fullDesc: React.ReactNode;
-  icon: React.ReactNode;
-  img: string;
-  highlights: string[];
-  standards?: string[];
-  color: string;
-}
-
-const services: Service[] = [
+const segments = [
   {
-    id: "Lean",
     title: "Process Streamlining",
-    subtitle: "",
-    shortDesc: "Process is very imp phase after complete the assessment of the organization. In this phase we work on the process to make it more efficient and effective.",
-    fullDesc: (
-      <>
-        .Process Optimization for - Line Wise profitablility, Cost And Material Controls.
-        <br /><br />
-        .Building Controls for - Process Simplification, Standardization
-        <br /><br />
-        .Process Management for - Organization Sturcture driven by KPI,Develop and Sustain Measurement and Monitoring Systems.
-        <br /><br />
-        .Develop and sustain key process Control Factors like Management Information System (MIS) For operational Efficiency and cost Saving.
-        <br /><br />
-        .Commercial Comprasion & Recommendation.
-      </>
-    ),
-    icon: <Landmark className="w-12 h-12" />,
-    img: "/process-streamlining.png",
-    highlights: ["Preparation of FSMS plans and recall and traceablity plans", "Alignement with properietary food definitions", "Labelling,Packaging and legal metrology", "Preparation of Representations to FSSAI"],
-    color: "#BAC291"
+    icon: Repeat,
+    tagline: "Foundation & Stabilization",
+    desc: "Optimizing line-wise profitability, establishing cost and material controls, and standardizing baseline procedures.",
+    points: [
+      "Process optimization for line-wise profitability, cost and material controls",
+      "Building operational controls for process simplification & standardization",
+      "Process management driven by KPI dashboards and measurement systems",
+      "Developing and sustaining key Management Information Systems (MIS) for operational efficiency"
+    ]
   },
   {
-    id: "Manufacture",
     title: "World Class Manufacturing (WCM)",
-    subtitle: "5S, Kaizen & zero-defect initiatives",
-    shortDesc: "World Class Manufacturing (WCM) is a philosophy that focuses on continuous improvement in all aspects of manufacturing. It is a holistic approach that involves the entire organization, from top management to front-line employees, in the pursuit of excellence.",
-    fullDesc: "our Experience working with Automobile, IT Sectors, Telll us that food processing industry requires a culture change. We have amalgamentd the tools to crease unique approches for various segments of factories to get desired the outcomes as we know.",
-    icon: <Globe className="w-12 h-12" />,
-    img: "/wcm-manufacturing.png",
-    highlights: ["Foregin supplier Verification programme", "PCQI(Preventive Control Qualified Individual) Training", "TACCP(Threat assessment and critical control point)", "Infrastructure Zoning"],
-    color: "#BAC291"
+    icon: Target,
+    tagline: "Culture Transformation & Zero-Defects",
+    desc: "Creating an organization-wide culture of continuous improvement, waste elimination, and autonomous maintenance.",
+    points: [
+      "5S Workplace Organization, visual factory controls & standard work practices",
+      "Kaizen events & team-driven rapid problem-solving workshops",
+      "Total Productive Maintenance (TPM) to maximize machine uptime and eliminate micro-stoppages",
+      "Zero-defect initiatives, root cause analysis (RCA), and error-proofing (Poka-Yoke)"
+    ]
   },
   {
-    id: "lean-6",
-    title: "Lean manufacturing & Six Sigma",
-    subtitle: ".",
-    shortDesc: "World Class Manufacturing (WCM) is a philosophy that focuses on continuous improvement in all aspects of manufacturing. It is a holistic approach that involves the entire organization, from top management to front-line employees, in the pursuit of excellence.",
-    fullDesc: "In Lean six Sigma Approch, We do solve focused problem by graduating people to challenge organization problems and create continous improvment culture following are the outcomes",
-    icon: <Globe className="w-12 h-12" />,
-    img: "/lean-six-sigma.png",
-    highlights: ["Foregin supplier Verification programme", "PCQI(Preventive Control Qualified Individual) Training", "TACCP(Threat assessment and critical control point)", "Infrastructure Zoning"],
-    color: "#BAC291"
-  },
-  {
-    id: "yield-improvement",
-    title: "Yield improvement, waste reduction & cost optimisation",
-    subtitle: "Material & Cost Optimization",
-    shortDesc: "Maximizing material efficiency, reducing waste, and streamlining operational costs.",
-    fullDesc: "We implement advanced yield management strategies and structured waste elimination audits. Our specialists identify raw material loss points, optimize resource usage, and establish cost monitoring systems to directly improve bottom-line margins.",
-    icon: <TrendingUp className="w-12 h-12" />,
-    img: "/yield-waste-optimization.png",
-    highlights: [
-      "Raw material yield optimization",
-      "Structured waste (Muda) elimination",
-      "Utility and resource cost audits",
-      "Process margin improvements"
-    ],
-    color: "#BAC291"
-  },
-  {
-    id: "digital-factory",
-    title: "Digital factory solutions – ERP, IoT & AI-enabled operations",
-    subtitle: "Smart Manufacturing & Industry 4.0",
-    shortDesc: "Integrating IoT, ERP interfaces, and AI-enabled diagnostics for real-time operations.",
-    fullDesc: "We guide factories through digital transformation. By integrating ERP databases with shop-floor IoT sensors, building real-time dashboards, and deploying AI diagnostics, we enable predictive maintenance and data-driven decision-making.",
-    icon: <Cpu className="w-12 h-12" />,
-    img: "/digital-factory-iot.png",
-    highlights: [
-      "Real-time operational dashboards",
-      "ERP and shop floor database bridging",
-      "IoT sensors & predictive diagnostics",
-      "AI-driven manufacturing analytics"
-    ],
-    color: "#BAC291"
-  },
-  {
-    id: "supply-chain",
-    title: "End-to-end supply chain optimisation",
-    subtitle: "Logistics & Supply Chain Management",
-    shortDesc: "Optimizing inventory levels, supplier reliability, and logistics networks.",
-    fullDesc: "We analyze and optimize supply chains from raw materials to customer delivery. Our services include inventory control modeling, warehouse space planning, logistics network optimization, and vendor performance audits to ensure maximum reliability and lower holding costs.",
-    icon: <Globe className="w-12 h-12" />,
-    img: "/supply-chain-logistics.png",
-    highlights: [
-      "Inventory optimization & safety stock modeling",
-      "Warehouse layout & space optimization",
-      "Logistics and transit routing audits",
-      "Vendor performance & risk evaluations"
-    ],
-    color: "#BAC291"
+    title: "Lean Six Sigma",
+    icon: TrendingUp,
+    tagline: "Data-Driven Variation & Waste Elimination",
+    desc: "Deploying DMAIC methodologies and statistical tools to eliminate process variation and maximize product yields.",
+    points: [
+      "Value Stream Mapping (VSM) to identify and systematically remove non-value-adding waste (Muda)",
+      "Six Sigma DMAIC projects led by certified Black Belts and Green Belts",
+      "Yield improvement, raw material loss reduction & recipe batching precision",
+      "Statistical Process Control (SPC) for critical quality attributes (CQAs)"
+    ]
   }
 ];
 
+const smartFactorySolutions = [
+  {
+    title: "Digital Factory & Industry 4.0",
+    desc: "Connecting machines, sensors, and enterprise workflows to provide real-time floor visibility.",
+    points: [
+      "IoT sensor integration for real-time overall equipment effectiveness (OEE) tracking",
+      "Automated recipe management and batch tracking to prevent human errors",
+      "Cloud-based operational dashboards for live monitoring of energy, steam, and yields",
+      "Predictive maintenance alerts and digital machine health telemetry"
+    ]
+  },
+  {
+    title: "End-to-End Supply Chain Optimisation",
+    desc: "Aligning procurement, inventory management, production scheduling, and distribution logistics.",
+    points: [
+      "Raw material and packaging stock level optimization (JIT inventory systems)",
+      "Production planning and finite capacity scheduling to minimize changeover downtime",
+      "Automated Storage & Retrieval Systems (ASRS) and warehouse layout flow",
+      "Cold chain logistics tracking, temperature compliance & trace-and-recall systems"
+    ]
+  }
+];
 
-export default function OperationalExcellence() {
-  const [selectedService, setSelectedService] = useState<Service | null>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: trackRef,
-    offset: ["start center", "end center"]
-  });
-
-  const scaleY = useSpring(scrollYProgress, {
-    stiffness: 100,
-    damping: 30,
-    restDelta: 0.001
-  });
-
-  // Scroll lock
-  useEffect(() => {
-    if (selectedService) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "auto";
-    }
-  }, [selectedService]);
-
+export default function SmartManufacturingPage() {
   return (
-    <div ref={containerRef} className="min-h-screen bg-paradigm-bg selection:bg-[#1A3013] selection:text-white pt-2 font-afaca overflow-x-hidden">
-
-
-      <main className="max-w-[1440px] mx-auto px-6 lg:px-16 relative">
-
-        {/* HERO SECTION */}
-        <section className="py-20 md:py-40 space-y-10 flex flex-col items-center text-center relative">
-          <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="space-y-4 relative z-10">
-
-            <h1 className="text-xl md:text-5xl font-black text-[#1A3013] uppercase leading-[0.8] tracking-tighter font-black">
-              Operational Excellence<br />& Smart Manufacturing
+    <div className="min-h-screen bg-white font-afaca pt-4 pb-24 text-[#1A3013]">
+      <main className="max-w-7xl mx-auto px-6 lg:px-12">
+        
+        {/* HERO */}
+        <section className="py-20 md:py-28 text-center max-w-4xl mx-auto space-y-6 border-b border-black/5">
+          <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+            <span className="text-xs font-mono font-bold tracking-[0.25em] text-[#1A3013] uppercase block mb-3">
+              PAGE 08 • Operational Excellence & Smart Manufacturing
+            </span>
+            <h1 className="text-4xl sm:text-6xl md:text-7xl font-black text-[#1A3013] uppercase leading-none tracking-tighter font-black">
+              Operational Excellence : <br />
+              <span className="text-green-800">Productivity Improvement.</span>
             </h1>
+            <div className="w-24 h-1.5 bg-[#1A3013] mx-auto mt-4 rounded-full" />
+            <p className="mt-6 text-xl sm:text-2xl font-bold text-gray-800 leading-snug">
+              Helping factories become safer, leaner and more profitable.
+            </p>
+            <p className="text-base sm:text-lg text-gray-650 leading-relaxed max-w-3xl mx-auto">
+              Operational Excellence (OpEx) focuses on improving the work culture by aligning people to customer requirements to sustain in current competition. This leads to elimination of wastes, improvement of yield, better planning and controls, leading to reduced operational cost, better work culture and customer satisfaction.
+            </p>
           </motion.div>
-          <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="max-w-auto text-xl md:text-2xl text-gray-600 leading-relaxed font-afaca relative">
-            We improve operational performance through structured excellence programmes, lean manufacturing practices and digital transformation initiatives. Our objective is to enhance productivity, quality and profitability while building sustainable systems that enable continuous improvement<br />
-            Our operational excellence practice is delivered through our sister concern, Paradigm Excellence Services LLP, a dedicated team of lean, quality and digital manufacturing specialists. We go beyond recommendations by working alongside clients to implement practical improvements, develop organisational capabilities and create a culture of continuous improvement that delivers measurable, long-term business results.
-          </motion.p>
         </section>
 
-        {/* STAGGERED VERTICAL TRACK */}
-        <div ref={trackRef} className="space-y-8 md:space-y-12 relative py-20">
-          {/* Scroll Progress Line (Desktop) */}
-          <motion.div className="hidden lg:block absolute left-1/2 top-0 bottom-0 w-[2px] bg-black/5 z-0" style={{ scaleY, originY: 0 }} />
-          <motion.div className="hidden lg:block absolute left-1/2 top-0 bottom-0 w-[2px] bg-[#BAC291] z-10" style={{ scaleY, originY: 0 }} />
+        {/* PARADIGM EXCELLENCE SERVICES LLP SISTER CONCERN HIGHLIGHT */}
+        <section className="py-12 my-10 bg-[#f8faf5] p-8 md:p-12 rounded-3xl border-2 border-black/10">
+          <div className="max-w-4xl mx-auto space-y-4">
+            <span className="text-xs font-mono font-bold uppercase tracking-widest text-green-900 block">
+              Dedicated OpEx Practice & On-Site Handholding
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-black text-[#1A3013] uppercase tracking-tight font-black">
+              Delivered Through Paradigm Excellence Services LLP
+            </h2>
+            <p className="text-base sm:text-lg text-gray-750 leading-relaxed">
+              Our operational excellence practice is delivered through our sister concern, <strong>Paradigm Excellence Services LLP</strong>, a dedicated team of lean, quality and digital manufacturing specialists.
+            </p>
+            <p className="text-base text-gray-700 leading-relaxed">
+              We go beyond recommendations by working alongside clients to implement practical improvements, develop organisational capabilities and create a culture of continuous improvement that delivers measurable, long-term business results. We also <strong>deploy resident consultants at client sites for extended durations</strong>, enabling close collaboration with plant teams to drive operational excellence, build internal capabilities and ensure successful implementation of improvement initiatives.
+            </p>
+          </div>
+        </section>
 
-          {services.map((service, idx) => (
-            <ServiceBlock
-              key={service.id}
-              service={service}
-              isEven={idx % 2 === 0}
-              index={idx}
-              onReadMore={() => setSelectedService(service)}
-            />
-          ))}
-        </div>
+        {/* 3 SEGMENTS OF GLOBAL IMPROVEMENT TOOLS */}
+        <section className="py-20 border-b border-black/5">
+          <div className="mb-12">
+            <span className="text-xs font-mono font-bold tracking-[0.25em] text-[#1A3013] uppercase block mb-2">
+              Structured Methodology
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-black text-[#1A3013] uppercase tracking-tight font-black">
+              Three Segments of Global Improvement Tools
+            </h2>
+            <div className="w-16 h-1 bg-[#1A3013] mt-3 rounded-full" />
+            <p className="mt-4 text-base text-gray-650 max-w-3xl">
+              Based on the needs and maturity of the client organization, we categorize global improvement tools into three progressive stages:
+            </p>
+          </div>
 
-        {/* MODAL SECTION */}
-        <AnimatePresence>
-          {selectedService && (
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8 backdrop-blur-2xl" onClick={() => setSelectedService(null)}>
-              <motion.div initial={{ scale: 0.95, opacity: 0, y: 50 }} animate={{ scale: 1, opacity: 1, y: 0 }} exit={{ scale: 0.95, opacity: 0, y: 50 }} className="bg-paradigm-bg w-full mt-10 max-w-7xl max-h-[80vh] rounded-[1rem] md:rounded-[1rem] shadow-[0_0_100px_rgba(0,0,0,0.4)] relative overflow-hidden flex flex-col" onClick={(e) => e.stopPropagation()}>
-                <button onClick={() => setSelectedService(null)} className="absolute top-20 right-8 z-[110] w-14 h-14 bg-white rounded-full flex items-center justify-center shadow-2xl hover:rotate-90 transition-all group lg:bg-white/90"><X className="w-8 h-8 text-[#1A3013] group-hover:scale-110 transition-transform" /></button>
-                <div className="w-auto h-full overflow-y-auto custom-scrollbar-green [overscroll-behavior:contain] p-12 md:p-20 bg-[#1A3013] text-white">
-                  <div className="max-w-120 mx-120 space-y-16 relative z-10 text-left">
-                    <div className="space-y-6">
-                      <div className="w-24 h-24 rounded-3xl bg-[#BAC291]/20 flex items-center justify-center text-[#BAC291]">{selectedService.icon}</div>
-                      <h2 className="text-xl md:text-2xl font-black uppercase tracking-tighter leading-none">{selectedService.title}</h2>
-                      <div className="flex items-center gap-4"><div className="h-[2px] w-20 bg-[#BAC291]" /><p className="text-2xl text-[#BAC291] font-black uppercase tracking-[0.2em]">{selectedService.subtitle}</p></div>
+          <div className="grid sm:grid-cols-3 gap-8">
+            {segments.map((seg, idx) => {
+              const Icon = seg.icon;
+              return (
+                <div 
+                  key={seg.title}
+                  className="bg-white p-8 rounded-3xl border-2 border-black/10 hover:border-[#1A3013] transition-all duration-300 shadow-sm hover:shadow-xl flex flex-col justify-between group"
+                >
+                  <div>
+                    <div className="w-14 h-14 bg-[#1A3013]/5 border border-[#1A3013]/20 rounded-2xl flex items-center justify-center text-[#1A3013] mb-6 group-hover:bg-[#1A3013] group-hover:text-white transition-colors duration-300">
+                      <Icon className="w-7 h-7" />
                     </div>
-                    <div className="grid grid-cols-1 md:grid-cols-2">
-                      <div className="space-y-10"><p className="text-xl font-afacada opacity-80 font-afaca">{selectedService.fullDesc}</p>
-                      </div>
-                      <div className="space-y-16">
-                        <div className="space-y-8"><h4 className="text-[#BAC291] font-black uppercase text-xs tracking-[0.4em] border-b border-white/10 pb-6">Engineering Depth</h4>
-                          <div className="grid grid-cols-1 gap-6">
-                            {selectedService.highlights.map((h, i) => (
-                              <div key={i} className="flex items-center gap-5 bg-white/5 border border-white/10 p-6 rounded-[2rem]"><Zap className="w-5 h-5 text-[#BAC291]" /><span className="text-sm font-bold uppercase tracking-widest leading-none">{h}</span></div>
-                            ))}
-                          </div>
-                        </div>
-                      </div>
+                    <span className="text-xs font-mono font-bold text-gray-400 uppercase tracking-widest block mb-1">
+                      Segment 0{idx + 1}
+                    </span>
+                    <h3 className="text-2xl font-black text-[#1A3013] uppercase tracking-tight font-black mb-1">
+                      {seg.title}
+                    </h3>
+                    <p className="text-xs font-bold text-green-900 uppercase tracking-wider mb-4">
+                      {seg.tagline}
+                    </p>
+                    <p className="text-sm text-gray-650 leading-relaxed mb-6">
+                      {seg.desc}
+                    </p>
+
+                    <div className="pt-4 border-t border-gray-100">
+                      <ul className="space-y-2.5">
+                        {seg.points.map((pt, pIdx) => (
+                          <li key={pIdx} className="flex items-start gap-2.5 text-xs text-gray-700">
+                            <CheckCircle2 className="w-4 h-4 text-[#1A3013] shrink-0 mt-0.5" />
+                            <span>{pt}</span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
                   </div>
                 </div>
-              </motion.div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* SMART FACTORY & SUPPLY CHAIN */}
+        <section className="py-20 border-b border-black/5">
+          <div className="mb-12">
+            <span className="text-xs font-mono font-bold tracking-[0.25em] text-[#1A3013] uppercase block mb-2">
+              Industry 4.0 Solutions
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-black text-[#1A3013] uppercase tracking-tight font-black">
+              Smart Factory & Supply Chain Optimisation
+            </h2>
+            <div className="w-16 h-1 bg-[#1A3013] mt-3 rounded-full" />
+          </div>
+
+          <div className="grid sm:grid-cols-2 gap-8">
+            {smartFactorySolutions.map((sol, idx) => (
+              <div 
+                key={sol.title}
+                className="bg-[#fbfcf9] p-8 md:p-10 rounded-3xl border border-black/10 hover:border-[#1A3013] transition-all"
+              >
+                <span className="text-xs font-mono font-bold text-gray-400 block mb-2">
+                  System 0{idx + 1}
+                </span>
+                <h3 className="text-2xl font-black text-[#1A3013] uppercase tracking-tight font-black mb-3">
+                  {sol.title}
+                </h3>
+                <p className="text-sm text-gray-650 leading-relaxed mb-6">
+                  {sol.desc}
+                </p>
+                <ul className="space-y-2.5">
+                  {sol.points.map((pt, pIdx) => (
+                    <li key={pIdx} className="flex items-start gap-2.5 text-xs sm:text-sm text-gray-700">
+                      <CheckCircle2 className="w-4 h-4 text-[#1A3013] shrink-0 mt-0.5" />
+                      <span>{pt}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* CTA */}
+        <section className="py-16 text-center">
+          <div className="bg-[#1A3013] text-white p-10 md:p-14 rounded-3xl max-w-4xl mx-auto space-y-4">
+            <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tight font-black">
+              Ready to transform your manufacturing operations?
+            </h2>
+            <p className="text-white/80 text-sm sm:text-base max-w-2xl mx-auto">
+              Our Lean specialists and Six Sigma Black Belts are ready to deploy at your facility to drive measurable yield improvement and waste reduction.
+            </p>
+            <div className="pt-4">
+              <Link
+                href="/contact-us"
+                className="inline-flex items-center gap-2 bg-white text-[#1A3013] px-8 py-3.5 rounded-xl font-bold uppercase tracking-wider text-xs hover:bg-gray-100 transition-colors shadow-lg"
+              >
+                <span>Talk to our team →</span>
+              </Link>
+            </div>
+          </div>
+        </section>
+
       </main>
     </div>
-  );
-}
-
-function ServiceBlock({ service, isEven, index, onReadMore }: { service: Service, isEven: boolean, index: number, onReadMore: () => void }) {
-  return (
-    <motion.div className={`flex flex-col ${isEven ? 'lg:flex-row' : 'lg:flex-row-reverse'} gap-10 md:gap-10 items-center`}>
-      <div className="w-full lg:w-1/2 relative group">
-        <div className="relative z-10 aspect-[6/5] rounded-2xl overflow-hidden shadow-2xl border border-black/5">
-          <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors duration-700 z-10" />
-          <img src={service.img} alt={service.title} loading="lazy" decoding="async" className="w-full h-full object-cover scale-110 group-hover:scale-100 transition-transform duration-1000" />
-          <div className="absolute top-12 left-12 z-20 flex flex-col items-center gap-2">
-            <div className="w-16 h-16 rounded-2xl bg-white/90 backdrop-blur-md flex items-center justify-center text-[#1A3013] shadow-lg">{service.icon}</div>
-            <div className="h-20 w-[2px] bg-white/50" />
-          </div>
-        </div>
-      </div>
-      <div className={`w-full lg:w-1/2 space-y-10 ${isEven ? 'lg:pl-16 text-left flex flex-col' : 'lg:pr-16 text-right lg:items-end flex flex-col'}`}>
-        <motion.div initial={{ opacity: 0, x: isEven ? -50 : 50 }} whileInView={{ opacity: 1, x: 0 }} className="space-y-6 relative">
-          <span className={`text-6xl md:text-8xl font-black text-[#1A3013]/5 absolute -top-12 leading-none whitespace-nowrap ${isEven ? 'left-0' : 'right-0'}`}>0{index + 1}</span>
-          <h2 className="text-1xl md:text-3xl font-black text-[#1A3013] uppercase tracking-tighter leading-none relative z-10">{service.title}</h2>
-
-        </motion.div>
-        <p className="text-xl md:text-2xl text-gray-600 font-medium leading-relaxed font-afaca">{service.shortDesc}</p>
-
-        <motion.button onClick={onReadMore} className="group flex items-center gap-4 text-[#1A3013] font-black uppercase text-xs tracking-widest pt-8 border-t border-black/10 w-max">
-          Details <ChevronRight className="w-5 h-5 group-hover:scale-125 transition-all text-[#BAC291]" />
-        </motion.button>
-      </div>
-    </motion.div>
   );
 }

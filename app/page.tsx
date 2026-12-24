@@ -1,331 +1,528 @@
-"use client";
+import IndiaPresenceMap from "@/components/IndiaPresenceMap";
 
-import { motion, AnimatePresence, useInView } from "framer-motion";
-import { useRef, useState, useEffect } from "react";
-import Sectors from "@/components/Sectors";
-import Slider from "@/components/Slider";
-import dynamic from "next/dynamic";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Lenis from "lenis";
-// import Preloader from "@/components/Preloader";
+const heroCallouts = [
+  {
+    label: "Plant Engineering Design",
+    top: "12%",
+    left: "44%",
+    lineHeight: 55,
+  },
+  {
+    label: "Food Technical & Regulatory",
+    top: "14%",
+    left: "67%",
+    lineHeight: 150,
+  },
+  {
+    label: "Project Management",
+    top: "27%",
+    left: "56%",
+    lineHeight: 115,
+  },
+  {
+    label: "Utility Design",
+    top: "31%",
+    left: "44%",
+    lineHeight: 115,
+  },
+  {
+    label: "Construction",
+    top: "40%",
+    left: "51%",
+    lineHeight: 110,
+  },
+  {
+    label: "Technology",
+    top: "46%",
+    left: "76%",
+    lineHeight: 90,
+  },
+  {
+    label: "Architecture",
+    top: "49%",
+    left: "63%",
+    lineHeight: 90,
+  },
+  {
+    label: "Process Design",
+    top: "49%",
+    left: "33%",
+    lineHeight: 115,
+  },
+  {
+    label: "Procurement",
+    top: "59%",
+    left: "43%",
+    lineHeight: 105,
+  },
+];
 
-
-import TaglineIntro from "@/components/TaglineIntro";
-import WhatWeDoSection from "@/components/WhatWeDoSection";
-import ThreeDMarquee from "@/components/ThreeDMarquee";
-import VisionMissionValues from "@/components/VisionMissionValues";
-
-
-function CounterItem({ target, suffix, label }: { target: number, suffix: string, label: string }) {
-  const [count, setCount] = useState(0);
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, amount: 0.5 });
-
-  useEffect(() => {
-    if (isInView) {
-      let start = 0;
-      const duration = 2000;
-      const increment = target / (duration / 16);
-      
-      const timer = setInterval(() => {
-        start += increment;
-        if (start >= target) {
-          setCount(target);
-          clearInterval(timer);
-        } else {
-          setCount(Math.floor(start));
-        }
-      }, 16);
-      
-      return () => clearInterval(timer);
-    }
-  }, [isInView, target]);
-
-  return (
-    <motion.div 
-      ref={ref}
-      initial={{ opacity: 0, y: 20 }}
-      animate={isInView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.6 }}
-      className="flex flex-col items-center"
-    >
-      <div className="text-4xl md:text-6xl font-black text-[#1A3013] mb-2 tracking-tighter font-black">
-        {count}{suffix}
-      </div>
-      <div className="text-sm font-bold md:text-sm font-afaca text-[#1A3013] uppercase tracking-widest px-2">
-        {label}
-      </div>
-    </motion.div>
-  );
-}
-
-
-// --- Main Page ---
+const whatWeDoItems = [
+  {
+    title: "Technical Advisory",
+    image: "/technical-advisory.png",
+    description:
+      "Project feasibility, technology, new product development, sourcing, food safety standards and global best practices",
+  },
+  {
+    title: "Regulatory Advisory",
+    image: "/regulatory-advisory.png",
+    description:
+      "Compliance to food laws, labels and claims validation, risk analysis, Consumers Compliance",
+  },
+  {
+    title: "Engineering",
+    image: "/engineering.png",
+    description:
+      "Basic & detailed Engineering, infrastructure design, project management services, supervision",
+  },
+  {
+    title: "Operational Excellence",
+    image: "/operational-excellence.png",
+    description:
+      "Optimize cost and setting up highly efficient factory with aligning people to deliver the optimum output.",
+  },
+];
 
 export default function Home() {
-  const [isLoaded, setIsLoaded] = useState(true); // Temporarily bypass preloader
-  const heroScrollRef = useRef(null);
-  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
-
-  useEffect(() => {
-    if (!isLoaded) return;
-    const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      orientation: "vertical",
-      gestureOrientation: "vertical",
-      smoothWheel: true,
-    });
-
-    const onScroll = () => {
-      ScrollTrigger.update();
-    };
-
-    lenis.on("scroll", onScroll);
-
-    const onTick = (time: number) => {
-      lenis.raf(time * 1000);
-    };
-
-    gsap.ticker.add(onTick);
-    gsap.ticker.lagSmoothing(0);
-
-    return () => {
-      lenis.destroy();
-      gsap.ticker.remove(onTick);
-    };
-  }, [isLoaded]);
-
-  const points = [
-    { 
-      label: "Plant Engineering Design", 
-      detail: "Comprehensive planning and design of industrial layouts and utilities for seamless production workflows.",
-      top: "15%", left: "15%", lineHeight: "120px" 
-    },
-    { 
-      label: "Procurement", 
-      detail: "Strategic sourcing of equipment and materials with cost-effective solutions and reliable vendor management.",
-      top: "55%", left: "25%", lineHeight: "100px" 
-    },
-    { 
-      label: "Construction", 
-      detail: "Supervisory excellence for civil and mechanical engineering projects, ensuring structural integrity and safety.",
-      top: "45%", left: "42%", lineHeight: "140px" 
-    },
-    { 
-      label: "Project Management", 
-      detail: "End-to-end oversight insuring timelines, quality standards, and budget constraints are strictly met.",
-      top: "25%", left: "55%", lineHeight: "160px" 
-    },
-    { 
-      label: "Architecture", 
-      detail: "Aesthetic and functional design for industrial facilities and corporate offices, balancing form and function.",
-      top: "50%", left: "68%", lineHeight: "130px" 
-    },
-    { 
-      label: "Food Technical & Regulatory", 
-      detail: "Expert guidance for FSSAI, FDA, and international compliance to ensure your products meet global standards.",
-      top: "18%", left: "82%", lineHeight: "140px" 
-    },
-  ];
-
-  const markerVariants = {
-    hidden: { opacity: 0, scale: 0.8 },
-    visible: (i: number) => ({ 
-      opacity: 1, 
-      scale: 1,
-      transition: { delay: i * 0.1, duration: 0.5 }
-    }),
-  };
-
   return (
-    <>
-      {/* Preloader - Temporarily disabled */}
-      {/* {!isLoaded && (
-        <Preloader onComplete={() => setIsLoaded(true)} />
-      )} */}
+    <main className="bg-white text-[#222222] font-sans">
+      {/* 1. HERO SECTION */}
+      <section className="relative w-full min-h-[460px] md:min-h-[540px] lg:min-h-[590px] overflow-hidden bg-[#dce6ea]">
+        <img
+          src="/Hero.png"
+          alt="Paradigm Industrial Facility"
+          className="absolute inset-0 w-full h-full object-cover object-center"
+        />
 
-      <div 
-        id="main-site-content" 
-        className={`${isLoaded ? "opacity-100" : "opacity-0 pointer-events-none"} transition-opacity duration-1000`}
-      >
-        <motion.div 
-          initial={{ opacity: 0 }}
-          animate={isLoaded ? { opacity: 1 } : {}}
-          className="text-gray-800 bg-white overflow-x-hidden" 
-        >
-          {/* Hero Section */}
-          <header ref={heroScrollRef} className="relative w-full h-[80vh] md:h-screen overflow-hidden flex items-center justify-center">
-        <div className="absolute inset-0 z-0">
-          <div className="absolute inset-0 bg-black/20 z-10" />
-          <img 
-            src="/Hero.png" 
-            alt="Paradigm Industrial Project" 
-            className="w-full h-full object-cover"
-          />
+        <div className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 h-full min-h-[400px] md:min-h-[540px] lg:min-h-[590px] flex flex-col justify-between py-10 md:py-14">
+          {/* Left Frosted Stats 2x2 Grid Card */}
+          <div className="w-full max-w-[300px] bg-white/65 backdrop-blur-sm rounded-2xl border border-white/60 shadow-sm overflow-hidden grid grid-cols-2">
+            <div className="px-5 py-6 text-center border-r border-b border-gray-500/35">
+              <div className="text-3xl sm:text-4xl font-bold text-[#111111] leading-none">
+                24<sup className="text-xl font-bold">+</sup>
+              </div>
+              <div className="text-[14px] text-[#111111] font-medium mt-1.5 leading-snug">
+                Years
+                <br />
+                working
+              </div>
+            </div>
+
+            <div className="px-5 py-6 text-center border-b border-gray-500/35">
+              <div className="text-3xl sm:text-4xl font-bold text-[#111111] leading-none">
+                400<sup className="text-xl font-bold">+</sup>
+              </div>
+              <div className="text-[14px] text-[#111111] font-medium mt-1.5 leading-snug">
+                Projects
+                <br />
+                completed
+              </div>
+            </div>
+
+            <div className="px-5 py-6 text-center border-r border-gray-500/35">
+              <div className="text-3xl sm:text-4xl font-bold text-[#111111] leading-none">
+                110<sup className="text-xl font-bold">+</sup>
+              </div>
+              <div className="text-[14px] text-[#111111] font-medium mt-1.5 leading-snug">
+                Team
+                <br />
+                on board
+              </div>
+            </div>
+
+            <div className="px-5 py-6 text-center">
+              <div className="text-3xl sm:text-4xl font-bold text-[#111111] leading-none">
+                30<sup className="text-xl font-bold">+</sup>
+              </div>
+              <div className="text-[14px] text-[#111111] font-medium mt-1.5 leading-snug">
+                Running
+                <br />
+                Projects
+              </div>
+            </div>
+          </div>
+
+          {/* Mobile Callout Badges Fallback */}
+          <div className="flex flex-wrap gap-2 mt-6 md:hidden">
+            {heroCallouts.map((item) => (
+              <span
+                key={item.label}
+                className="bg-white/90 text-[#1f2937] text-xs font-medium px-3 py-1.5 rounded-lg shadow-sm"
+              >
+                {item.label}
+              </span>
+            ))}
+          </div>
         </div>
 
-        <div className="absolute inset-0 z-20 pointer-events-none">
-          {points.map((point, idx) => (
-            <motion.div 
-              key={idx} 
-              className="absolute pointer-events-auto"
-              style={{ top: point.top, left: point.left }}
-              custom={idx}
-              initial="hidden"
-              animate="visible"
-              variants={markerVariants}
-              onMouseEnter={() => setHoveredIdx(idx)}
-              onMouseLeave={() => setHoveredIdx(null)}
+        {/* Desktop Annotated Plant Callout Labels with Dashed Vertical Lines */}
+        <div className="hidden md:block absolute inset-0 z-10 pointer-events-none max-w-[1200px] mx-auto">
+          {heroCallouts.map((item) => (
+            <div
+              key={item.label}
+              style={{ top: item.top, left: item.left }}
+              className="absolute -translate-x-1/2 flex flex-col items-center"
             >
-              {/* Pulsing Hotspot */}
-              <div className="relative group flex items-center justify-center">
-                <motion.div 
-                  className="w-4 h-4 bg-green-500 rounded-full border-2 border-white shadow-[0_0_15px_rgba(34,197,94,0.6)] z-10"
-                  animate={{ scale: [1, 1.2, 1] }}
-                  transition={{ repeat: Infinity, duration: 2 }}
-                />
-                <motion.div 
-                  className="absolute w-8 h-8 bg-green-500/30 rounded-full"
-                  animate={{ scale: [1, 2], opacity: [0.5, 0] }}
-                  transition={{ repeat: Infinity, duration: 2 }}
-                />
-
-                {/* Information Box (Layout Expansion) */}
-                <motion.div
-                  layout
-                  className="absolute left-6 bottom-0 translate-y-1/2 w-48 md:w-64 bg-white/95 backdrop-blur-md p-4 rounded-xl shadow-xl border border-white/20 z-20 origin-left cursor-pointer"
-                  style={{ borderRadius: "1rem" }}
-                >
-                  <motion.h4 
-                    layout="position"
-                    className="text-xs md:text-sm font-afaca text-[#1A3013] font-black uppercase tracking-tight"
-                  >
-                    {point.label}
-                  </motion.h4>
-                  
-                  <AnimatePresence>
-                    {hoveredIdx === idx && (
-                      <motion.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: "auto" }}
-                        exit={{ opacity: 0, height: 0 }}
-                        transition={{ duration: 0.3 }}
-                        className="overflow-hidden"
-                      >
-                        <p className="text-[10px] md:text-xs text-gray-700 font-afaca leading-relaxed mt-2 pt-2 border-t border-gray-100">
-                          {point.detail}
-                        </p>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </motion.div>
-              </div>
-
-              {/* Connecting Line (Optional styling) */}
-              <div className="flex flex-col items-center mt-2 opacity-30">
-                <div 
-                  style={{ height: point.lineHeight }}
-                  className="w-px border-l-2 border-dashed border-green"
-                />
-              </div>
-            </motion.div>
+              <span className="bg-white/90 text-[#1f2937] text-[12px] lg:text-[13px] font-medium px-3.5 py-1.5 rounded-lg shadow-sm whitespace-nowrap">
+                {item.label}
+              </span>
+              <div
+                style={{ height: `${item.lineHeight}px` }}
+                className="w-0 border-l border-dashed border-white/90"
+              />
+              <span className="w-2.5 h-2.5 rounded-full bg-white shadow" />
+            </div>
           ))}
         </div>
-      </header>
-      
-      {/* Stats Counter */}
-      <section className="max-w-7xl mx-auto px-4 relative z-30 -mt-20">
-        <div className="bg-white py-12 md:py-16 rounded-[2.5rem] shadow-2xl border border-white/20 backdrop-blur-md">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-            <CounterItem target={400} suffix="+" label="Projects Completed" />
-            <CounterItem target={26} suffix="+" label="Years of Working" />
-            <CounterItem target={120} suffix="+" label="Team On Board" />
-            <CounterItem target={30} suffix="+" label="Runing Projects" />
+      </section>
+
+      {/* 2. WHAT WE DO SECTION */}
+      <section className="bg-white py-14 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1100px] mx-auto">
+          <div className="text-center max-w-3xl mx-auto mb-10">
+            <h2 className="text-2xl sm:text-[28px] font-bold text-[#111111] mb-3">
+              What we do
+            </h2>
+            <p className="text-[14px] text-[#333333] leading-relaxed">
+              We provide consulting services right from understanding market opportunities, developing products and processes, setting up the plant infrastructure, deploying food safety practices &amp; improvising business operations.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7">
+            {whatWeDoItems.map((item) => (
+              <div key={item.title} className="flex flex-col">
+                <div className="w-full aspect-[16/10] bg-gray-100 overflow-hidden mb-4">
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    className="w-full h-full object-cover block"
+                  />
+                </div>
+                <h3 className="text-[16px] font-bold text-[#111111] mb-2">
+                  {item.title}
+                </h3>
+                <p className="text-[13px] text-[#333333] leading-relaxed">
+                  {item.description}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Tagline & Positioning Highlight */}
-      <TaglineIntro />
-
-      {/* What We Do Overview & Lifecycle */}
-      <WhatWeDoSection />
-
-      {/* 3D Infinite Marquee */}
-      <ThreeDMarquee />
-
-      {/* Vision, Mission, Values & Promise */}
-      <VisionMissionValues />
-
-      {/* Why Us Timeline */}
-      <section className="bg-white py-20 px-4 md:px-6">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-20">
-            <h2 className="text-4xl md:text-6xl font-black text-[#1A3013] mb-4 tracking-tighter font-black uppercase">Why Paradigm</h2>
-            <div className="w-20 h-1.5 bg-[#1A3013] mx-auto rounded-full mb-8" />
-            <p className="text-xl md:text-3xl text-[#1A3013]/80 font-afaca max-w-5xl mx-auto">
-              Two + decades of excellence in agro-processing and food chemicals.
+      {/* 3. WHY US SECTION */}
+      <section className="bg-[#f2f2f2] py-14 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1000px] mx-auto">
+          <div className="text-center max-w-3xl mx-auto mb-10">
+            <h2 className="text-2xl sm:text-[28px] font-bold text-[#111111] mb-3">
+              Why us
+            </h2>
+            <p className="text-[14px] text-[#333333] leading-relaxed">
+              We are leading consulting firm with two-decades experience in agro and food processing, food chemicals, food services, packaging and allied sectors
             </p>
           </div>
 
-          <div className="relative">
-            {/* Center Line */}
-            <div className="hidden md:block absolute left-1/2 transform -translate-x-1/2 w-0.5 h-full bg-[#1A3013]/20" />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {/* Box 1 */}
+            <div className="bg-white rounded-md border border-gray-200 px-5 py-4 flex items-center gap-4">
+              <div className="w-12 h-12 shrink-0 flex items-center justify-center text-[#2e7d32] border-r border-gray-200 pr-4">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                  <path d="M12 3a6 6 0 0 0-6 6c0 2.5 1.2 4.3 2 5.3.4.5.7 1.1.8 1.7h6.4c.1-.6.4-1.2.8-1.7.8-1 2-2.8 2-5.3a6 6 0 0 0-6-6Z" />
+                  <path d="M9.5 19h5M10 21.5h4" />
+                  <circle cx="12" cy="9" r="2" />
+                </svg>
+              </div>
+              <p className="text-[14px] text-[#222222] leading-snug">
+                <strong className="font-bold">Quick understanding</strong> of user requirements
+                <br />
+                the stated brief
+              </p>
+            </div>
 
-            <div className="space-y-12 md:space-y-16">
-              {[
-                "Single-stop-shop with required  expertise in technical, regulatory,design,and operations.",
-                "Completed 500+ assignments in multiple sectors with leading companies.",
-                "Team of 90+ engineers and domain experts working in cohesion.",
-                "Uncompromised integrity and sharp focus on cost control.",
-                "Recognized by FSSAI, APEDA, QCI, and US FDA."
-              ].map((point, idx) => (
-                <div key={idx} className="flex flex-col md:flex-row items-center gap-4 md:gap-0">
-                  {/* Left Side */}
-                  <div className="flex-1 w-full flex justify-end md:pr-12">
-                    {idx % 2 === 0 ? (
-                      <motion.div 
-                        initial={{ opacity: 0, x: -20 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        className="bg-white/30 p-6 rounded-2xl border border-black/50  w-full md:w-auto"
-                      >
-                        <p className="text-lg font-bold font-afaca">{point}</p>
-                      </motion.div>
-                    ) : <div className="hidden md:block" />}
-                  </div>
+            {/* Box 2 */}
+            <div className="bg-white rounded-md border border-gray-200 px-5 py-4 flex items-center gap-4">
+              <div className="w-12 h-12 shrink-0 flex items-center justify-center text-[#2e7d32] border-r border-gray-200 pr-4">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                  <circle cx="12" cy="7" r="3" />
+                  <path d="M6 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2" />
+                  <path d="m18 5 1.5 1.5M5.5 6.5 7 5M19 10h2M3 10h2" />
+                </svg>
+              </div>
+              <p className="text-[14px] text-[#222222] leading-snug">
+                Good understanding on <strong className="font-bold">process unit</strong>
+                <br />
+                <strong className="font-bold">operations, safety</strong> is basic by default
+              </p>
+            </div>
 
-                  {/* Icon */}
-                  <div className="relative z-10 w-12 h-12 bg-[#1A3013] rounded-full flex items-center justify-center border-4 border-[#BAC291] shadow-xl shrink-0">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="4">
-                      <polyline points="20 6 9 17 4 12"></polyline>
-                    </svg>
-                  </div>
+            {/* Box 3 */}
+            <div className="bg-white rounded-md border border-gray-200 px-5 py-4 flex items-center gap-4">
+              <div className="w-12 h-12 shrink-0 flex items-center justify-center text-[#2e7d32] border-r border-gray-200 pr-4">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                  <path d="M12 3v4M8 5l2 2M16 5l-2 2" />
+                  <path d="M3 16h6l3 2h6a2 2 0 0 1 0 4H7l-4-2v-4Z" />
+                  <path d="M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z" />
+                </svg>
+              </div>
+              <p className="text-[14px] text-[#222222] leading-snug">
+                <strong className="font-bold">Value addition</strong> by previous knowledge
+                <br />
+                and experience to suit your needs.
+              </p>
+            </div>
 
-                  {/* Right Side */}
-                  <div className="flex-1 w-full flex justify-start md:pl-12">
-                    {idx % 2 !== 0 ? (
-                      <motion.div 
-                        initial={{ opacity: 0, x: 20 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        className="bg-white/30 p-6 rounded-2xl border border-black/50 w-full md:w-auto"
-                      >
-                        <p className="text-lg font-afaca font-bold text-[#1A3013]">{point}</p>
-                      </motion.div>
-                    ) : <div className="hidden md:block" />}
-                  </div>
-                </div>
-              ))}
+            {/* Box 4 */}
+            <div className="bg-white rounded-md border border-gray-200 px-5 py-4 flex items-center gap-4">
+              <div className="w-12 h-12 shrink-0 flex items-center justify-center text-[#2e7d32] border-r border-gray-200 pr-4">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                  <circle cx="12" cy="12" r="4.5" />
+                  <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+                  <path d="m10.3 12 1.2 1.2 2.2-2.4" />
+                </svg>
+              </div>
+              <p className="text-[14px] text-[#222222] leading-snug">
+                Good exposure towards <strong className="font-bold">regulatory</strong>
+                <br />
+                <strong className="font-bold">standards and statutory requirements.</strong>
+              </p>
+            </div>
+
+            {/* Box 5 */}
+            <div className="bg-white rounded-md border border-gray-200 px-5 py-4 flex items-center gap-4">
+              <div className="w-12 h-12 shrink-0 flex items-center justify-center text-[#2e7d32] border-r border-gray-200 pr-4">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                  <circle cx="12" cy="8" r="2.5" />
+                  <circle cx="6" cy="10" r="2" />
+                  <circle cx="18" cy="10" r="2" />
+                  <path d="M8.5 19v-2a3.5 3.5 0 0 1 7 0v2" />
+                  <path d="M3 19v-1.5A2.5 2.5 0 0 1 5.5 15H7" />
+                  <path d="M21 19v-1.5A2.5 2.5 0 0 0 18.5 15H17" />
+                </svg>
+              </div>
+              <p className="text-[14px] text-[#222222] leading-snug">
+                A team of <strong className="font-bold">experienced engineers of</strong>
+                <br />
+                <strong className="font-bold">various disciplines under one roof.</strong>
+              </p>
+            </div>
+
+            {/* Box 6 */}
+            <div className="bg-white rounded-md border border-gray-200 px-5 py-4 flex items-center gap-4">
+              <div className="w-12 h-12 shrink-0 flex items-center justify-center text-[#2e7d32] border-r border-gray-200 pr-4">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                  <circle cx="7" cy="7" r="2.5" />
+                  <circle cx="17" cy="15" r="2.5" />
+                  <path d="M4 15v-1a3 3 0 0 1 6 0v1" />
+                  <path d="M14 21v-1a3 3 0 0 1 6 0v1" />
+                  <path d="M11 7h5v4" />
+                  <path d="M13 15H8v-2" />
+                </svg>
+              </div>
+              <p className="text-[14px] text-[#222222] leading-snug">
+                <strong className="font-bold">Better coordination</strong> among inter
+                <br />
+                disciplines
+              </p>
             </div>
           </div>
         </div>
       </section>
 
-      <Sectors />
-      <Slider />
-        </motion.div>
-      </div>
-    </>
+      {/* 4. SECTORS WORKED FOR SECTION */}
+      <section className="bg-white py-14 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[960px] mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-2xl sm:text-[28px] font-bold text-[#111111] mb-2">
+              Sectors Worked for
+            </h2>
+            <p className="text-[13px] text-[#333333]">
+              Undertaken various assignments in following sectors
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+            {/* Left Column: Manufacturing */}
+            <div className="md:col-span-4 space-y-4">
+              <div className="text-[#111111]">
+                <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                  <path d="M3 21h18M5 21V9l4 3V9l4 3V9l6 3v9" />
+                  <path d="M8 21v-4h3v4" />
+                  <path d="M15 9V5h2v4" />
+                </svg>
+              </div>
+              <h3 className="text-[16px] font-bold text-[#111111]">
+                Manufacturing
+              </h3>
+              <ul className="space-y-1.5 text-[13px] text-[#222222] pl-4 list-disc">
+                <li>Biscuits / Confectionery</li>
+                <li>Dairies</li>
+                <li>Sugar / Tea</li>
+                <li>Spices / Seasonings</li>
+                <li>Meat / Poultry</li>
+                <li>Retort, Frozen RTS</li>
+                <li>Food Ingredients</li>
+                <li>Beverages – Fruits / CSDs</li>
+                <li>Milling – Wheat / Besan / Rice</li>
+              </ul>
+            </div>
+
+            {/* Right 2 Columns with Horizontal Divider */}
+            <div className="md:col-span-8 space-y-8">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                {/* Pharmaceuticals */}
+                <div className="space-y-3">
+                  <div className="text-[#111111]">
+                    <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                      <path d="M9 3h6M10 3v5l-4 9a2 2 0 0 0 1.8 3h8.4a2 2 0 0 0 1.8-3l-4-9V3" />
+                      <path d="M7.5 14h9" />
+                    </svg>
+                  </div>
+                  <h3 className="text-[16px] font-bold text-[#111111]">
+                    Pharmaceuticals
+                  </h3>
+                  <ul className="space-y-1.5 text-[13px] text-[#222222] pl-4 list-disc">
+                    <li>API, bulk drugs</li>
+                    <li>Chemicals</li>
+                    <li>Solvent distillation</li>
+                  </ul>
+                </div>
+
+                {/* Warehousing */}
+                <div className="space-y-3">
+                  <div className="text-[#111111]">
+                    <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                      <path d="M3 10L12 4l9 6v10H3V10Z" />
+                      <path d="M7 20v-7h10v7" />
+                      <path d="M9 16h6M9 18.5h6" />
+                    </svg>
+                  </div>
+                  <h3 className="text-[16px] font-bold text-[#111111]">
+                    Warehousing
+                  </h3>
+                  <ul className="space-y-1.5 text-[13px] text-[#222222] pl-4 list-disc">
+                    <li>Warehousing</li>
+                    <li>Cold storage</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div className="border-t border-[#c4cfa1]" />
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                {/* Packaging */}
+                <div className="space-y-3">
+                  <div className="text-[#111111]">
+                    <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                      <path d="M12 3 4 7l8 4 8-4-8-4Z" />
+                      <path d="M4 7v10l8 4 8-4V7" />
+                      <path d="M12 11v10" />
+                    </svg>
+                  </div>
+                  <h3 className="text-[16px] font-bold text-[#111111]">
+                    Packaging
+                  </h3>
+                  <ul className="space-y-1.5 text-[13px] text-[#222222] pl-4 list-disc">
+                    <li>Paper</li>
+                    <li>Plastic</li>
+                  </ul>
+                </div>
+
+                {/* Food Services */}
+                <div className="space-y-3">
+                  <div className="text-[#111111]">
+                    <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                      <path d="M4 15h16a2 2 0 0 1 0 4H4a2 2 0 0 1 0-4Z" />
+                      <path d="M6 15a6 6 0 0 1 12 0" />
+                      <path d="M12 6v3M9 7l1 2M15 7l-1 2" />
+                    </svg>
+                  </div>
+                  <h3 className="text-[16px] font-bold text-[#111111]">
+                    Food Services
+                  </h3>
+                  <ul className="space-y-1.5 text-[13px] text-[#222222] pl-4 list-disc">
+                    <li>Hotel / Restaurants</li>
+                    <li>Cafeterias</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. PAN INDIA MULTI SECTOR PRESENCE SECTION */}
+      <section className="bg-[#f2f2f2] py-14 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1100px] mx-auto">
+          <h2 className="text-2xl sm:text-[28px] font-bold text-[#111111] text-center mb-10">
+            Pan India Multi Sector Presence
+          </h2>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            {/* Left Box: Food Manufacturing */}
+            <div className="lg:col-span-3 bg-white border border-gray-200 p-6 shadow-xs">
+              <h3 className="text-[14px] font-bold text-[#111111] mb-3">
+                Food manufacturing
+              </h3>
+              <ul className="space-y-1.5 text-[13px] text-[#222222] pl-4 list-disc">
+                <li>Biscuits / Confectionery</li>
+                <li>Milk and milk products</li>
+                <li>Indian sweets savories</li>
+                <li>RTS - Retort, Frozen</li>
+                <li>Bakery</li>
+                <li>RTC – mixes, Pastes</li>
+                <li>Pickles / Chutneys</li>
+                <li>Spices / Seasonings</li>
+                <li>Meat / Poultry</li>
+                <li>Food Ingredients Sugar</li>
+                <li>Beverages – Fruit / CSDs</li>
+                <li>Milling – Wheat / Rice</li>
+              </ul>
+            </div>
+
+            {/* Center: Pan India Map */}
+            <div className="lg:col-span-6">
+              <IndiaPresenceMap />
+            </div>
+
+            {/* Right Box: Chemical / Pharma, Packaging, Food Services */}
+            <div className="lg:col-span-3 bg-white border border-gray-200 p-6 shadow-xs space-y-5">
+              <div>
+                <h3 className="text-[14px] font-bold text-[#111111] mb-2.5">
+                  Chemical / Pharma
+                </h3>
+                <ul className="space-y-1.5 text-[13px] text-[#222222] pl-4 list-disc">
+                  <li>API bulk drugs</li>
+                  <li>Ayurveda</li>
+                  <li>BioTech/ Natural Extracts</li>
+                  <li>Inorganic / Agro Chemicals</li>
+                  <li>Cosmetics</li>
+                </ul>
+              </div>
+
+              <div>
+                <h3 className="text-[14px] font-bold text-[#111111] mb-2.5">
+                  Packaging
+                </h3>
+                <ul className="space-y-1.5 text-[13px] text-[#222222] pl-4 list-disc">
+                  <li>laminates / Paper</li>
+                  <li>Warehousing</li>
+                  <li>Cold storage</li>
+                </ul>
+              </div>
+
+              <div>
+                <h3 className="text-[14px] font-bold text-[#111111] mb-2.5">
+                  Food Services
+                </h3>
+                <ul className="space-y-1.5 text-[13px] text-[#222222] pl-4 list-disc">
+                  <li>Restaurants / Cafeterias</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
   );
 }

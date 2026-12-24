@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import "./globals.css";
-import MaintenancePage from "@/components/MaintenancePage";
-
-const inter = Inter({ subsets: ["latin"] });
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Under Maintenance | Paradigm",
-  description: "Paradigm is making improvements. Please check back soon.",
+  title: "Paradigm | Managing Quality & Excellence",
+  description: "Paradigm Services Pvt. Ltd. - Manufacturing Consulting & Engineering",
 };
 
 export default function RootLayout({
@@ -17,8 +15,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${inter.className} bg-white text-gray-900`}>
-        <MaintenancePage />
+      <body className="bg-white text-[#222222] font-sans antialiased">
+        <Navbar />
+        {children}
+        <Footer />
       </body>
     </html>
   );

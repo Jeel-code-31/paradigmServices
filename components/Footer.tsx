@@ -1,118 +1,111 @@
-"use client";
-
-import Link from 'next/link';
-import { motion } from 'framer-motion';
-
-const MapPinIcon = ({ size = 18 }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></svg>
-);
-
-const PhoneIcon = ({ size = 18 }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l2.28-2.28a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
-);
-
-const MailIcon = ({ size = 18 }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg>
-);
-
-const LinkedinIcon = ({ size = 24 }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect width="4" height="12" x="2" y="9" /><circle cx="4" cy="4" r="2" /></svg>
-);
-
-const FacebookIcon = ({ size = 24 }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /></svg>
-);
-
-const YoutubeIcon = ({ size = 24 }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.42a2.78 2.78 0 0 0-1.94 2C1 8.11 1 12 1 12s0 3.89.42 5.58a2.78 2.78 0 0 0 1.94 2c1.71.42 8.6.42 8.6.42s6.88 0 8.6-.42a2.78 2.78 0 0 0 1.94-2C23 15.89 23 12 23 12s0-3.89-.42-5.58z" /><path d="m9.75 15.02 5.75-3.02-5.75-3.02v6.04z" /></svg>
-);
-
-const InstagramIcon = ({ size = 24 }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" /></svg>
-);
+import Image from "next/image";
 
 export default function Footer() {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1
-      }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.5 } }
-  };
-
   return (
-    <footer className="footer-area !bg-paradigm-bg text-[#333333] pt-14 border-t border-black-500 font-afaca">
-      <motion.div
-        className="max-w-[1240px] mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 px-6 md:px-12 pb-12"
-        variants={containerVariants}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, amount: 0.2 }}
-      >
-        {/* Column 1: Intro & Contact */}
-        <motion.div className="flex flex-col gap-4" variants={itemVariants}>
-          <div className="text-[#1a1a1a] mb-2 tracking-tight"><img src='/Logo.png' alt="Paradigm Logo" style={{ width: 'auto', height: '120px' }} /></div>
-          
-          <div className="flex items-start gap-4 mb-2 group">
-            <span className="text-gray-600 mt-1 shrink-0"><MapPinIcon /></span>
-            <span className="flex-1 group-hover:text-green-800 transition-colors text-sm md:text-base">
-              <span className="font-numbers">307</span>, Center Point, Andheri–Kurla Rd, Andheri East, Mumbai, <span className="font-numbers">400059</span>
-            </span>
+    <footer className="bg-[#595959] text-white">
+      <div className="max-w-[1200px] mx-auto px-6 sm:px-8 py-12 grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+        {/* Column 1: Header Logo & Overview */}
+        <div className="md:col-span-4 space-y-4">
+          <div>
+            <Image
+              src="/Logo.png"
+              alt="Paradigm Managing Quality"
+              width={240}
+              height={80}
+              className="h-16 sm:h-20 w-auto object-contain"
+            />
           </div>
-          <div className="flex items-start gap-4 mb-2 group">
-            <span className="text-gray-600 mt-1 shrink-0"><PhoneIcon /></span>
-            <span className="flex-1 group-hover:text-green-800 transition-colors text-sm md:text-base font-numbers">
-              +91 (0)22 28395651 / 52
-            </span>
-          </div>
-          <div className="flex items-start gap-4 mb-2 group">
-            <span className="text-gray-600 mt-1 shrink-0"><MailIcon /></span>
-            <span className="flex-1 group-hover:text-green-800 transition-colors text-sm md:text-base">office@paradigm.co.in</span>
-          </div>
-        </motion.div>
+          <p className="text-[12px] sm:text-[13px] leading-relaxed text-[#d9d9d9] max-w-xs">
+            We provide consulting services right from understanding market opportunities,
+            developing products and processes, setting up the plant infrastructure,
+            deploying food safety practices &amp; improvising business operations.
+          </p>
+        </div>
 
         {/* Column 2: Quick Links */}
-        <motion.div className="flex flex-col" variants={itemVariants}>
-          <h3 className="text-xl font-bold text-[#1a1a1a] mb-6 pb-2 border-b-2 border-gray-400 inline-block w-fit">Quick Links</h3>
-          <ul className="flex flex-col gap-3 m-0 p-0 list-none">
-            <li><Link href="/contact-us" className="text-[#555555] no-underline hover:text-green-800 hover:pl-2 transition-all duration-300 text-sm md:text-base">Contact Us</Link></li>
-            <li><Link href="/articles" className="text-[#555555] no-underline hover:text-green-800 hover:pl-2 transition-all duration-300 text-sm md:text-base">Articles</Link></li>
-            <li><Link href="/event-gallery" className="text-[#555555] no-underline hover:text-green-800 hover:pl-2 transition-all duration-300 text-sm md:text-base">Event Gallery</Link></li>
-            <li><Link href="/food-safety-signages" className="text-[#555555] no-underline hover:text-green-800 hover:pl-2 transition-all duration-300 text-sm md:text-base">Safety Signages</Link></li>
-             <li><Link href="/career" className="text-[#555555] no-underline hover:text-green-800 hover:pl-2 transition-all duration-300 text-sm md:text-base">Career</Link></li>
+        <div className="md:col-span-2">
+          <h3 className="text-[14px] font-bold text-white mb-4">Quick Links</h3>
+          <ul className="space-y-2.5 text-[13px] text-[#cccccc] m-0 p-0 list-none">
+            <li><a href="#" className="text-[#cccccc] hover:text-white no-underline">About</a></li>
+            <li><a href="#" className="text-[#cccccc] hover:text-white no-underline">Career</a></li>
+            <li><a href="#" className="text-[#cccccc] hover:text-white no-underline">Services</a></li>
+            <li><a href="#" className="text-[#cccccc] hover:text-white no-underline">Our Team</a></li>
           </ul>
-        </motion.div>
+        </div>
 
-        {/* Column 3: Subscription & Socials */}
-        <motion.div className="flex flex-col md:col-span-2 lg:col-span-1" variants={itemVariants}>
-          <h3 className="text-xl font-bold text-[#1a1a1a] mb-6 pb-2 border-b-2 border-gray-400 inline-block w-fit">Subscribe</h3>
-          <p className="text-[#555555] mb-4 text-sm md:text-base">Stay updated with our latest insights and news.</p>
-          <form className="flex w-full mb-8 max-w-md" onSubmit={(e) => e.preventDefault()}>
-            <input type="email" placeholder="Your email address" className="flex-1 min-w-0 p-2 md:p-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-1 focus:ring-green-800 text-sm md:text-base" required />
-            <button type="submit" className="text-black px-3 md:px-5 py-2 md:py-3 border border-black/50 rounded-2xl cursor-pointer transition-colors font-semibold whitespace-nowrap text-sm md:text-base">Subscribe</button>
-          </form>
+        {/* Column 3: Social */}
+        <div className="md:col-span-2">
+          <h3 className="text-[14px] font-bold text-white mb-4">Social</h3>
+          <ul className="space-y-2.5 m-0 p-0 list-none">
+            {/* LinkedIn */}
+            <li>
+              <a href="#" aria-label="LinkedIn" className="inline-flex w-6 h-6 rounded-full bg-white text-[#595959] items-center justify-center">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z" />
+                </svg>
+              </a>
+            </li>
+            {/* Facebook */}
+            <li>
+              <a href="#" aria-label="Facebook" className="inline-flex w-6 h-6 rounded-full bg-white text-[#595959] items-center justify-center">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M14 13.5H16.5L17.5 9.5H14V7.5C14 6.47 14 5.5 16 5.5H17.5V2.14C17.174 2.097 15.943 2 14.643 2C11.928 2 10 3.657 10 6.7V9.5H7V13.5H10V22H14V13.5Z" />
+                </svg>
+              </a>
+            </li>
+            {/* Instagram */}
+            <li>
+              <a href="#" aria-label="Instagram" className="inline-flex w-6 h-6 rounded-full bg-white text-[#595959] items-center justify-center">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+                  <rect width="18" height="18" x="3" y="3" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                </svg>
+              </a>
+            </li>
+            {/* X / Twitter */}
+            <li>
+              <a href="#" aria-label="Twitter" className="inline-flex w-6 h-6 rounded-full bg-white text-[#595959] items-center justify-center">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M18.244 2.25H21.552L14.325 10.51L22.827 21.75H16.17L10.956 14.933L4.99 21.75H1.68L9.41 12.915L1.254 2.25H8.08L12.793 8.481L18.244 2.25ZM17.083 19.77H18.916L7.084 4.126H5.117L17.083 19.77Z" />
+                </svg>
+              </a>
+            </li>
+            {/* YouTube */}
+            <li>
+              <a href="#" aria-label="YouTube" className="inline-flex w-6 h-6 rounded-full bg-white text-[#595959] items-center justify-center">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M21.58 7.19C21.35 6.33 20.67 5.65 19.81 5.42C18.25 5 12 5 12 5C12 5 5.75 5 4.19 5.42C3.33 5.65 2.65 6.33 2.42 7.19C2 8.75 2 12 2 12C2 12 2 15.25 2.42 16.81C2.65 17.67 3.33 18.35 4.19 18.58C5.75 19 12 19 12 19C12 19 18.25 19 19.81 18.58C20.67 18.35 21.35 17.67 21.58 16.81C22 15.25 22 12 22 12C22 12 22 8.75 21.58 7.19ZM10 15V9L15.2 12L10 15Z" />
+                </svg>
+              </a>
+            </li>
+          </ul>
+        </div>
 
-          <h3 className="text-xl font-bold text-[#1a1a1a] mb-4 lg:pt-4">Follow Us</h3>
-          <div className="flex gap-4">
-            <a href="https://www.linkedin.com/company/paradigm-services-pvt-ltd/" target="_blank" rel="noreferrer" className="text-white bg-[#444444] p-2 rounded-full flex items-center justify-center hover:bg-green-800 hover:-translate-y-1 transition-all shadow-md"><LinkedinIcon /></a>
-            <a href="https://www.facebook.com/paradigmservicespvtltd/" target="_blank" rel="noreferrer" className="text-white bg-[#444444] p-2 rounded-full flex items-center justify-center hover:bg-green-800 hover:-translate-y-1 transition-all shadow-md"><FacebookIcon /></a>
-            <a href="https://www.youtube.com/channel/UCLafIavXg1cQbbCIEW7D5Og" target="_blank" rel="noreferrer" className="text-white bg-[#444444] p-2 rounded-full flex items-center justify-center hover:bg-green-800 hover:-translate-y-1 transition-all shadow-md"><YoutubeIcon /></a>
-            <a href="https://www.instagram.com/paradigm_services?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noreferrer" className="text-white bg-[#444444] p-2 rounded-full flex items-center justify-center hover:bg-green-800 hover:-translate-y-1 transition-all shadow-md"><InstagramIcon /></a>
+        {/* Column 4: Contact Us */}
+        <div className="md:col-span-4">
+          <h3 className="text-[14px] font-bold text-white mb-4">Contact Us</h3>
+          <div className="text-[13px] text-[#d9d9d9] leading-relaxed space-y-1">
+            <p className="font-semibold text-white">Paradigm Services Pvt. Ltd.</p>
+            <p>307, Center Point, Andheri-Kurla</p>
+            <p>Road, Andheri East</p>
+            <p>Mumbai 400059, India</p>
+            <p className="pt-1">+91 (0)22 2839 5651</p>
+            <p>+91 (0)22 2839 5652</p>
+            <p>
+              <a href="#" className="text-[#d9d9d9] hover:text-white no-underline">
+                office@paradigm.co.in
+              </a>
+            </p>
           </div>
-        </motion.div>
-      </motion.div>
+        </div>
+      </div>
 
-      {/* Footer Bottom */}
-      <div className="w-full h-0.5 bg-[#1A3013] mx-auto rounded-full" />
-      <div className="bg-green text-center p-6 mt-8">
-        <p className="m-0 text-xs md:text-sm font-medium text-[#555555]"> &copy; 2026 Paradigm Service PVT.LTD | All Rights Reserved</p>
+      {/* Bottom Copyright Strip */}
+      <div className="bg-[#444444] py-4 px-6 text-center">
+        <p className="text-[12px] text-[#e0e0e0] m-0">
+          Copyright: &copy; 2023 Paradigm Services Pvt Ltd | All Rights Reserved
+        </p>
       </div>
     </footer>
   );
