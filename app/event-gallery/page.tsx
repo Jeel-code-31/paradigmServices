@@ -365,6 +365,7 @@ export default function EventGallery() {
               <img 
                 key={activeGallery.index}
                 src={activeGallery.event.images[activeGallery.index].src} 
+                alt={activeGallery.event.images[activeGallery.index].alt || activeGallery.event.title}
                 className="max-h-full max-w-full rounded-xl object-contain"
               />
 
