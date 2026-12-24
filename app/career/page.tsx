@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { 
   Search, 
   MapPin, 
@@ -116,15 +115,15 @@ export default function Careers() {
             <div className="absolute top-0 right-0 w-96 h-96 bg-gray-100 rounded-full blur-[120px]" />
         </div>
         <div className="relative z-10 max-w-7xl mx-auto w-full text-center md:text-left">
-          <h1 className="text-5xl md:text-7xl font-bold text-black mb-4">Work with <span className="text-black">Impact.</span></h1>
-          <p className="text-black/70 font-afaca text-2xl max-w-2xl">Working at Paradigm Means Working in a network of state-of-the-art Facilities and passsionate people who deliver superior service to industry.</p>
+          <h1 className="text-lg sm:text-xl font-bold text-black mb-4">Work with <span className="text-black">Impact.</span></h1>
+          <p className="text-black/70 font-sans text-2xl max-w-2xl">Working at Paradigm Means Working in a network of state-of-the-art Facilities and passsionate people who deliver superior service to industry.</p>
         </div>
       </section>
 
       {/* 3. JOB BOARD */}
       <section className="py-24 max-w-6xl mx-auto px-10">
         <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
-            <h2 className="text-4xl font-black uppercase">Open Roles</h2>
+            <h2 className="text-2xl font-bold uppercase">Open Roles</h2>
             <div className="relative w-full md:w-80">
                 <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
                 <input 
@@ -138,11 +137,10 @@ export default function Careers() {
 
         <div className="space-y-4">
           {filteredJobs.map((job) => (
-            <motion.div 
+            <div 
               key={job.id}
-              whileHover={{ x: 10 }}
               onClick={() => setSelectedJob(job)}
-              className="p-8 border border-gray-100 rounded-[2rem] flex flex-col md:flex-row justify-between items-start md:items-center cursor-pointer hover:bg-gray-50 transition-all group"
+              className="p-8 border border-gray-100 rounded-[2rem] flex flex-col md:flex-row justify-between items-start md:items-center cursor-pointer hover:bg-gray-50 group"
             >
               <div>
                 <h4 className="text-2xl font-bold mb-2">{job.title}</h4>
@@ -151,23 +149,21 @@ export default function Careers() {
                   <span className="flex items-center gap-2"><Clock size={14} /> {job.type}</span>
                 </div>
               </div>
-              <div className="mt-6 md:mt-0 flex items-center gap-3 text-[#1A3013] font-bold uppercase text-xs tracking-widest opacity-0 group-hover:opacity-100 transition-opacity">
+              <div className="mt-6 md:mt-0 flex items-center gap-3 text-[#111111] font-bold uppercase text-xs tracking-widest opacity-0 group-hover:opacity-100">
                 View Details <ArrowRight size={18} />
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
       </section>
 
       {/* 4. EXPANDED JOB DETAIL MODAL */}
-      <AnimatePresence>
+      
         {selectedJob && (
-          <motion.div 
-            initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+          <div
             className="fixed inset-0 z-[100] bg-black/80 backdrop-blur-md flex items-center justify-center p-4 md:p-10"
           >
-            <motion.div 
-              initial={{ y: 50, opacity: 0 }} animate={{ y: 0, opacity: 1 }}
+            <div
               className="bg-white w-full max-w-5xl h-[90vh] overflow-hidden rounded-[3rem] flex flex-col md:flex-row shadow-2xl"
             >
               {/* LEFT: JOB CONTENT (Scrollable) */}
@@ -177,8 +173,8 @@ export default function Careers() {
                 </button>
 
                 <div className="mb-12">
-                  <span style={{ color: COLORS.accent }} className="font-black uppercase tracking-widest text-xs mb-2 block">Job Description</span>
-                  <h3 className="text-4xl md:text-5xl font-black mb-4">{selectedJob.title}</h3>
+                  <span style={{ color: COLORS.accent }} className="font-bold uppercase tracking-widest text-xs mb-2 block">Job Description</span>
+                  <h3 className="text-lg sm:text-xl font-bold mb-4">{selectedJob.title}</h3>
                   <div className="flex gap-4 text-gray-400 font-bold uppercase text-xs">
                     <span>{selectedJob.dept}</span> • <span>{selectedJob.loc}</span> • <span>{selectedJob.type}</span>
                   </div>
@@ -186,22 +182,22 @@ export default function Careers() {
 
                 {/* Role */}
                 <div className="mb-10">
-                   <div className="flex items-center gap-3 mb-4 text-[#1A3013]">
+                   <div className="flex items-center gap-3 mb-4 text-[#111111]">
                       <Target size={24} />
                       <h5 className="text-xl font-bold uppercase tracking-tight">The Role</h5>
                    </div>
-                   <p className="text-gray-600 leading-relaxed text-lg font-afaca">{selectedJob.description}</p>
+                   <p className="text-[#333333] leading-relaxed text-lg font-sans">{selectedJob.description}</p>
                 </div>
 
                 {/* Responsibilities */}
                 <div className="mb-10">
-                   <div className="flex items-center gap-3 mb-4 text-[#1A3013]">
+                   <div className="flex items-center gap-3 mb-4 text-[#111111]">
                       <ListChecks size={24} />
                       <h5 className="text-xl font-bold uppercase tracking-tight">Key Responsibilities</h5>
                    </div>
                    <ul className="space-y-3">
                       {selectedJob.responsibilities.map((item, i) => (
-                        <li key={i} className="flex gap-3 text-gray-600 font-afaca">
+                        <li key={i} className="flex gap-3 text-[#333333] font-sans">
                            <span style={{ color: COLORS.accent }} className="font-bold">•</span> {item}
                         </li>
                       ))}
@@ -210,13 +206,13 @@ export default function Careers() {
 
                 {/* Qualifications */}
                 <div className="mb-10">
-                   <div className="flex items-center gap-3 mb-4 text-[#1A3013]">
+                   <div className="flex items-center gap-3 mb-4 text-[#111111]">
                       <CheckCircle size={24} />
                       <h5 className="text-xl font-bold uppercase tracking-tight">Qualifications</h5>
                    </div>
                    <ul className="space-y-3">
                       {selectedJob.qualifications.map((item, i) => (
-                        <li key={i} className="flex gap-3 text-gray-600 font-afaca">
+                        <li key={i} className="flex gap-3 text-[#333333] font-sans">
                            <span style={{ color: COLORS.accent }} className="font-bold">•</span> {item}
                         </li>
                       ))}
@@ -225,7 +221,7 @@ export default function Careers() {
 
                 {/* Benefits */}
                 <div className="mb-6">
-                   <div className="flex items-center gap-3 mb-4 text-[#1A3013]">
+                   <div className="flex items-center gap-3 mb-4 text-[#111111]">
                       <Gift size={24} />
                       <h5 className="text-xl font-bold uppercase tracking-tight">What We Offer</h5>
                    </div>
@@ -245,41 +241,41 @@ export default function Careers() {
                     <X size={32} />
                 </button>
 
-                <h4 className="text-2xl font-black mb-8">Ready to apply?</h4>
+                <h4 className="text-2xl font-bold mb-8">Ready to apply?</h4>
                 <form onSubmit={(e) => { e.preventDefault(); setIsSuccess(true); setSelectedJob(null); }} className="space-y-4">
                   <input required type="text" placeholder="Full Name" className="w-full p-4 rounded-xl border-0 bg-white shadow-sm outline-none focus:ring-2 focus:ring-gray-300" />
                   <input required type="email" placeholder="Email Address" className="w-full p-4 rounded-xl border-0 bg-white shadow-sm outline-none focus:ring-2 focus:ring-gray-300" />
                   
-                  <label className="block w-full border-2 border-dashed border-gray-300 rounded-xl p-6 text-center cursor-pointer hover:bg-white/50 transition-colors">
+                  <label className="block w-full border-2 border-dashed border-gray-300 rounded-xl p-6 text-center cursor-pointer hover:bg-white/50">
                     <Upload className="mx-auto mb-2 text-gray-400" size={24} />
-                    <span className="text-xs font-bold text-gray-500 uppercase">Upload CV (PDF)</span>
+                    <span className="text-xs font-bold text-[#444444] uppercase">Upload CV (PDF)</span>
                     <input type="file" required className="hidden" />
                   </label>
 
-                  <button className="w-full py-5 rounded-xl bg-black text-white font-bold uppercase tracking-widest hover:brightness-95 shadow-xl transition-all">
+                  <button className="w-full py-5 rounded-xl bg-black text-white font-bold uppercase tracking-widest hover:brightness-95 shadow-xl">
                     Send Application
                   </button>
                   <p className="text-[10px] text-gray-400 text-center uppercase tracking-widest mt-4">By clicking send, you agree to our privacy policy.</p>
                 </form>
               </div>
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
         )}
-      </AnimatePresence>
+      
 
       {/* SUCCESS OVERLAY */}
-      <AnimatePresence>
+      
         {isSuccess && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="fixed inset-0 z-[110] bg-black/40 flex items-center justify-center text-center p-6">
+          <div className="fixed inset-0 z-[110] bg-black/40 flex items-center justify-center text-center p-6">
             <div className="max-w-sm">
                 <CheckCircle size={80} className="mx-auto mb-6 text-black" />
-                <h3 className="text-black text-4xl font-black mb-4">Application Sent.</h3>
-                <p className="text-black/70 mb-10 font-afaca">We have received your application. Our recruitment team will review it and get back to you within 3-5 business days.</p>
+                <h3 className="text-black text-2xl font-bold mb-4">Application Sent.</h3>
+                <p className="text-black/70 mb-10 font-sans">We have received your application. Our recruitment team will review it and get back to you within 3-5 business days.</p>
                 <button onClick={() => setIsSuccess(false)} className="w-full py-4 rounded-full bg-black text-white font-bold uppercase tracking-widest">Return to Careers</button>
             </div>
-          </motion.div>
+          </div>
         )}
-      </AnimatePresence>
+      
 
     </main>
   );

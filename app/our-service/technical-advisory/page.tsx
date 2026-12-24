@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import React, { useState } from "react";
 import { 
   Compass, 
@@ -130,36 +129,36 @@ export default function TechnicalAdvisory() {
   const [selectedService, setSelectedService] = useState<CoreService | null>(null);
 
   return (
-    <div className="min-h-screen bg-white font-afaca pt-4 pb-24 text-[#1A3013]">
+    <div className="min-h-screen bg-white font-sans pt-4 pb-24 text-[#111111]">
       <main className="max-w-7xl mx-auto px-6 lg:px-12">
         
         {/* HERO */}
         <section className="py-20 md:py-28 text-center max-w-4xl mx-auto space-y-6 border-b border-black/5">
-          <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <span className="text-xs font-mono font-bold tracking-[0.25em] text-[#1A3013] uppercase block mb-3">
+          <div>
+            <span className="text-xs font-sans font-bold tracking-[0.25em] text-[#111111] uppercase block mb-3">
               PAGE 05 • Strategy & Technical Advisory
             </span>
-            <h1 className="text-4xl sm:text-6xl md:text-7xl font-black text-[#1A3013] uppercase leading-none tracking-tighter font-black">
+            <h1 className="text-lg sm:text-xl font-bold text-[#111111] uppercase leading-none tracking-tighter font-bold">
               Technical Advisory : <br />
-              <span className="text-green-800">Idea to Product.</span>
+              <span className="text-[#2e7d32]">Idea to Product.</span>
             </h1>
             <div className="w-24 h-1.5 bg-[#1A3013] mx-auto mt-4 rounded-full" />
-            <p className="mt-6 text-xl sm:text-2xl font-bold text-gray-800 leading-snug">
+            <p className="mt-6 text-base sm:text-lg font-bold text-gray-800 leading-snug">
               Helping businesses make the right investment decisions before spending the first rupee.
             </p>
-            <p className="text-base sm:text-lg text-gray-650 leading-relaxed max-w-3xl mx-auto">
+            <p className="text-base sm:text-lg text-[#333333] leading-relaxed max-w-3xl mx-auto">
               We help organisations de-risk manufacturing investments through rigorous, data-driven technical and commercial advisory. From evaluating opportunities to selecting the right technologies, we ensure every project begins with a sound strategic and engineering foundation.
             </p>
-          </motion.div>
+          </div>
         </section>
 
         {/* 5 CORE ADVISORY AREAS */}
         <section className="py-20 border-b border-black/5">
           <div className="mb-12">
-            <span className="text-xs font-mono font-bold tracking-[0.25em] text-[#1A3013] uppercase block mb-2">
+            <span className="text-xs font-sans font-bold tracking-[0.25em] text-[#111111] uppercase block mb-2">
               Strategic Services
             </span>
-            <h2 className="text-3xl sm:text-4xl font-black text-[#1A3013] uppercase tracking-tight font-black">
+            <h2 className="text-xl sm:text-2xl font-bold text-[#111111] uppercase tracking-tight font-bold">
               Our Advisory Capabilities
             </h2>
             <div className="w-16 h-1 bg-[#1A3013] mt-3 rounded-full" />
@@ -169,32 +168,32 @@ export default function TechnicalAdvisory() {
             {coreServices.map((service, idx) => (
               <div 
                 key={service.id}
-                className="bg-white rounded-3xl border-2 border-black/10 hover:border-[#1A3013] p-8 md:p-10 transition-all duration-300 shadow-sm hover:shadow-xl"
+                className="bg-white rounded-3xl border-2 border-black/10 hover:border-[#1A3013] p-8 md:p-10 shadow-sm"
               >
                 <div className="flex flex-col lg:flex-row justify-between gap-6">
                   <div className="lg:w-1/2 space-y-3">
-                    <span className="text-xs font-mono font-bold text-gray-400 uppercase tracking-widest block">
+                    <span className="text-xs font-sans font-bold text-gray-400 uppercase tracking-widest block">
                       Area 0{idx + 1}
                     </span>
-                    <h3 className="text-2xl font-black text-[#1A3013] uppercase tracking-tight font-black">
+                    <h3 className="text-2xl font-bold text-[#111111] uppercase tracking-tight font-bold">
                       {service.title}
                     </h3>
-                    <p className="text-sm font-bold text-green-900 uppercase tracking-wide">
+                    <p className="text-sm font-bold text-[#2e7d32] uppercase tracking-wide">
                       {service.subtitle}
                     </p>
-                    <p className="text-base text-gray-700 leading-relaxed pt-1">
+                    <p className="text-base text-[#333333] leading-relaxed pt-1">
                       {service.desc}
                     </p>
                   </div>
 
                   <div className="lg:w-1/2 bg-[#f8faf5] p-6 rounded-2xl border border-black/5">
-                    <h4 className="text-xs font-mono font-bold text-gray-500 uppercase tracking-widest mb-3">
+                    <h4 className="text-xs font-sans font-bold text-[#444444] uppercase tracking-widest mb-3">
                       Scope of Advisory:
                     </h4>
                     <ul className="space-y-2">
                       {service.highlights.map((h, hIdx) => (
-                        <li key={hIdx} className="flex items-start gap-2.5 text-xs sm:text-sm text-gray-700">
-                          <CheckCircle2 className="w-4 h-4 text-[#1A3013] shrink-0 mt-0.5" />
+                        <li key={hIdx} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#333333]">
+                          <CheckCircle2 className="w-4 h-4 text-[#111111] shrink-0 mt-0.5" />
                           <span>{h}</span>
                         </li>
                       ))}
@@ -209,10 +208,10 @@ export default function TechnicalAdvisory() {
         {/* SUB-PAGES / IMPLEMENTATION STAGES */}
         <section className="py-20 border-b border-black/5">
           <div className="mb-12">
-            <span className="text-xs font-mono font-bold tracking-[0.25em] text-[#1A3013] uppercase block mb-2">
+            <span className="text-xs font-sans font-bold tracking-[0.25em] text-[#111111] uppercase block mb-2">
               Implementation Roadmap
             </span>
-            <h2 className="text-3xl sm:text-4xl font-black text-[#1A3013] uppercase tracking-tight font-black">
+            <h2 className="text-xl sm:text-2xl font-bold text-[#111111] uppercase tracking-tight font-bold">
               Sub-Pages & Specialized Execution Steps
             </h2>
             <div className="w-16 h-1 bg-[#1A3013] mt-3 rounded-full" />
@@ -222,16 +221,16 @@ export default function TechnicalAdvisory() {
             {subPages.map((sub, idx) => (
               <div 
                 key={sub.title}
-                className="bg-[#fbfcf9] p-6 rounded-2xl border border-black/10 hover:border-black transition-all flex flex-col justify-between"
+                className="bg-[#fbfcf9] p-6 rounded-2xl border border-black/10 hover:border-black flex flex-col justify-between"
               >
                 <div>
-                  <span className="text-xs font-mono font-bold text-gray-400 block mb-2">
+                  <span className="text-xs font-sans font-bold text-gray-400 block mb-2">
                     0{idx + 1}
                   </span>
-                  <h3 className="text-lg font-black text-[#1A3013] uppercase tracking-tight font-black mb-2">
+                  <h3 className="text-lg font-bold text-[#111111] uppercase tracking-tight font-bold mb-2">
                     {sub.title}
                   </h3>
-                  <p className="text-sm text-gray-650 leading-relaxed">
+                  <p className="text-sm text-[#333333] leading-relaxed">
                     {sub.desc}
                   </p>
                 </div>
@@ -243,10 +242,10 @@ export default function TechnicalAdvisory() {
         {/* GLOBAL STANDARDS & RETAILER COPS */}
         <section className="py-20">
           <div className="bg-[#1A3013] text-white p-8 md:p-12 rounded-3xl">
-            <span className="text-xs font-mono font-bold tracking-[0.3em] uppercase text-[#BAC291] block mb-2">
+            <span className="text-xs font-sans font-bold tracking-[0.3em] uppercase text-[#BAC291] block mb-2">
               Compliance Coverage
             </span>
-            <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight font-black mb-4">
+            <h2 className="text-lg sm:text-xl font-bold uppercase tracking-tight font-bold mb-4">
               GFSI, Food Safety & Customer COPs Supported
             </h2>
             <p className="text-white/80 text-sm sm:text-base max-w-3xl mb-8">
@@ -264,7 +263,7 @@ export default function TechnicalAdvisory() {
             <div className="mt-8 pt-6 border-t border-white/10 text-center sm:text-left">
               <Link
                 href="/contact-us"
-                className="inline-flex items-center gap-2 bg-white text-[#1A3013] px-6 py-3 rounded-xl font-bold uppercase tracking-wider text-xs hover:bg-gray-100 transition-colors"
+                className="inline-flex items-center gap-2 bg-white text-[#111111] px-6 py-3 rounded-xl font-bold uppercase tracking-wider text-xs hover:bg-gray-100"
               >
                 <span>Discuss Your Project Feasibility</span>
                 <ArrowRight className="w-4 h-4" />

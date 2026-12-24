@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import React from "react";
 import { 
   ShieldCheck, 
@@ -60,36 +59,36 @@ const foodSafetyServices = [
 
 export default function FoodSafetyPage() {
   return (
-    <div className="min-h-screen bg-white font-afaca pt-4 pb-24 text-[#1A3013]">
+    <div className="min-h-screen bg-white font-sans pt-4 pb-24 text-[#111111]">
       <main className="max-w-7xl mx-auto px-6 lg:px-12">
         
         {/* HERO */}
         <section className="py-20 md:py-28 text-center max-w-4xl mx-auto space-y-6 border-b border-black/5">
-          <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <span className="text-xs font-mono font-bold tracking-[0.25em] text-[#1A3013] uppercase block mb-3">
+          <div>
+            <span className="text-xs font-sans font-bold tracking-[0.25em] text-[#111111] uppercase block mb-3">
               Service 03 • Food Safety, GMP & Regulatory Excellence
             </span>
-            <h1 className="text-4xl sm:text-6xl md:text-7xl font-black text-[#1A3013] uppercase leading-none tracking-tighter font-black">
+            <h1 className="text-lg sm:text-xl font-bold text-[#111111] uppercase leading-none tracking-tighter font-bold">
               Food Safety & <br />
-              <span className="text-green-800">GMP Excellence.</span>
+              <span className="text-[#2e7d32]">GMP Excellence.</span>
             </h1>
             <div className="w-24 h-1.5 bg-[#1A3013] mx-auto mt-4 rounded-full" />
-            <p className="mt-6 text-xl sm:text-2xl font-bold text-gray-800 leading-snug">
+            <p className="mt-6 text-base sm:text-lg font-bold text-gray-800 leading-snug">
               Building facilities that meet the expectations of regulators, auditors and global customers.
             </p>
-            <p className="text-base sm:text-lg text-gray-650 leading-relaxed max-w-3xl mx-auto">
+            <p className="text-base sm:text-lg text-[#333333] leading-relaxed max-w-3xl mx-auto">
               We help organisations implement internationally recognised food safety, GMP, EHS and sustainability standards—from hygienic design during project planning through regulatory compliance and audit readiness during operations.
             </p>
-          </motion.div>
+          </div>
         </section>
 
         {/* SERVICES GRID */}
         <section className="py-20 border-b border-black/5">
           <div className="mb-12">
-            <span className="text-xs font-mono font-bold tracking-[0.25em] text-[#1A3013] uppercase block mb-2">
+            <span className="text-xs font-sans font-bold tracking-[0.25em] text-[#111111] uppercase block mb-2">
               Our Capabilities
             </span>
-            <h2 className="text-3xl sm:text-4xl font-black text-[#1A3013] uppercase tracking-tight font-black">
+            <h2 className="text-xl sm:text-2xl font-bold text-[#111111] uppercase tracking-tight font-bold">
               Comprehensive Food Safety & GMP Services
             </h2>
             <div className="w-16 h-1 bg-[#1A3013] mt-3 rounded-full" />
@@ -101,19 +100,19 @@ export default function FoodSafetyPage() {
               return (
                 <div 
                   key={service.title}
-                  className="bg-white p-8 rounded-3xl border-2 border-black/10 hover:border-[#1A3013] transition-all duration-300 shadow-sm hover:shadow-xl flex flex-col justify-between group"
+                  className="bg-white p-8 rounded-3xl border-2 border-black/10 hover:border-[#1A3013] shadow-sm flex flex-col justify-between group"
                 >
                   <div>
-                    <div className="w-14 h-14 bg-[#1A3013]/5 border border-[#1A3013]/20 rounded-2xl flex items-center justify-center text-[#1A3013] mb-6 group-hover:bg-[#1A3013] group-hover:text-white transition-colors duration-300">
+                    <div className="w-14 h-14 bg-[#1A3013]/5 border border-[#1A3013]/20 rounded-2xl flex items-center justify-center text-[#111111] mb-6 group-hover:bg-[#1A3013] group-hover:text-white">
                       <Icon className="w-7 h-7" />
                     </div>
-                    <span className="text-xs font-mono font-bold text-gray-400 uppercase tracking-widest block mb-2">
+                    <span className="text-xs font-sans font-bold text-gray-400 uppercase tracking-widest block mb-2">
                       0{idx + 1}
                     </span>
-                    <h3 className="text-xl font-black text-[#1A3013] uppercase tracking-tight font-black mb-3">
+                    <h3 className="text-xl font-bold text-[#111111] uppercase tracking-tight font-bold mb-3">
                       {service.title}
                     </h3>
-                    <p className="text-sm text-gray-650 leading-relaxed">
+                    <p className="text-sm text-[#333333] leading-relaxed">
                       {service.desc}
                     </p>
                   </div>
@@ -126,7 +125,7 @@ export default function FoodSafetyPage() {
         {/* PROMISE & CTA */}
         <section className="py-16 text-center">
           <div className="bg-[#1A3013] text-white p-10 md:p-14 rounded-3xl max-w-4xl mx-auto space-y-4">
-            <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tight font-black">
+            <h2 className="text-lg sm:text-xl font-bold uppercase tracking-tight font-bold">
               Preparing for a global certification or regulatory audit?
             </h2>
             <p className="text-white/80 text-sm sm:text-base max-w-2xl mx-auto">
@@ -135,7 +134,7 @@ export default function FoodSafetyPage() {
             <div className="pt-4">
               <Link
                 href="/contact-us"
-                className="inline-flex items-center gap-2 bg-white text-[#1A3013] px-8 py-3.5 rounded-xl font-bold uppercase tracking-wider text-xs hover:bg-gray-100 transition-colors shadow-lg"
+                className="inline-flex items-center gap-2 bg-white text-[#111111] px-8 py-3.5 rounded-xl font-bold uppercase tracking-wider text-xs hover:bg-gray-100 shadow-lg"
               >
                 <span>Connect With Food Safety Specialists</span>
                 <ArrowRight className="w-4 h-4" />

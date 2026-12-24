@@ -6,7 +6,7 @@
   body {
     font-family: Arial, Helvetica, sans-serif;
     background: white;
-    color: #666;
+    color: #222222;
     line-height: 1.6;
     margin: 0;
     padding: 0;
@@ -21,57 +21,10 @@
   h5,
   h6 {
     font-family: Arial, Helvetica, sans-serif;
-    font-weight: 400;
-    font-style: normal;
-    letter-spacing: normal;
-  }
-
-  /* Specific style for numbers */
-  .number-font {
-    @apply font-numbers;
-  }
-}
-
-/* Custom Utilities */
-@layer utilities {
-  .nav-link-underline::after {
-    content: '';
-    @apply absolute bottom-0 left-0 h-0.5 bg-green-900 transition-all duration-300 w-0;
-  }
-
-  .nav-link-underline:hover::after {
-    @apply w-full;
-  }
-
-  .tech-font {
-    font-family: 'Montserrat', sans-serif;
-  }
-
-  .glass-panel {
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    background: rgba(5, 5, 5, 0.6);
-    border: 1px solid rgba(255, 255, 255, 0.05);
-  }
-
-  .glass-panel-glow {
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    background: rgba(5, 5, 5, 0.7);
-    border: 1px solid rgba(0, 214, 255, 0.15);
-    box-shadow: 0 0 30px rgba(0, 214, 255, 0.05);
-  }
-
-  .accent-glow-cyan {
-    text-shadow: 0 0 10px rgba(0, 214, 255, 0.4);
   }
 }
 
 html,
 body {
   min-height: 100%;
-}
-
-.client-logo-image {
-  filter: brightness(0);
 }

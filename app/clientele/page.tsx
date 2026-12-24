@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { FlaskConical, Utensils, ArrowRight } from "lucide-react";
 import Link from "next/link";
 
@@ -19,7 +18,7 @@ const foodClients: ClientItem[] = [
   { name: "Fazlani", logo: "/logos/fazlani.png" },
   { name: "Unilever", logo: "/logos/unilever.svg" },
   { name: "Bikaji", logo: "/logos/bikaji.png" },
-  { name: "ADF", logo: "/logos/adf.jpg" },
+  { name: "ADF", logo: "/Clients/ADF.jpg" },
   { name: "Ferrero", logo: "/logos/ferrero.svg" },
   { name: "Annamrita", logo: "/logos/annamrita.jpg" },
   { name: "Capricorn", logo: "/logos/capricorn.png" },
@@ -60,7 +59,7 @@ const foodClients: ClientItem[] = [
   { name: "Big Bazaar", logo: "/logos/big_bazaar.jpg" },
   { name: "Theobroma", logo: "/Clients/theobroma.png" },
   { name: "Tata Chemicals", logo: "/Clients/tata.png" },
-  { name: "Real Namkeen", logo: "/Clients/real.webp" },
+  { name: "Real Namkeen", logo: "/Clients/Real.webp" },
   { name: "Rakesh Masala", logo: "/Clients/rakesh.png" },
   { name: "Jabs International", logo: "/Clients/j.webp" },
   { name: "Continental Coffee", logo: "/Clients/c.webp" },
@@ -102,45 +101,45 @@ const pharmaClients: ClientItem[] = [
   { name: "Nagarjuna", logo: "/Chemical_logo/naga.webp" },
   { name: "Micro Labs", logo: "/Chemical_logo/microlabs.webp" },
   { name: "Malladi", logo: "/Chemical_logo/Malladi.webp" },
-  { name: "Lauras Labs", logo: "/Chemical_logo/lab.svg" },
+  { name: "Lauras Labs", logo: "/Chemical_logo/lab.webp" },
   { name: "Intas", logo: "/Chemical_logo/i.webp" },
   { name: "Fortune Biotech", logo: "/Chemical_logo/fortune.webp" },
   { name: "Concord", logo: "/Chemical_logo/concord.webp" },
-  { name: "Bayer", logo: "/Chemical_logo/Bayer.webp" },
+  { name: "Bayer", logo: "/Chemical_logo/bayer.webp" },
   { name: "Avra", logo: "/Chemical_logo/avra.webp" },
-  { name: "Avon", logo: "/Chemical_logo/avon.svg" },
-  { name: "Aryaansh", logo: "/Chemical_logo/aryaansh.svg" },
+  { name: "Avon", logo: "/logos/avon.svg" },
+  { name: "Aryaansh", logo: "/logos/aryaansh.svg" },
   { name: "Sresta", logo: "/Chemical_logo/ss.webp" },
-  { name: "2M", logo: "/Chemical_logo/twom.svg" },
+  { name: "2M", logo: "/logos/twom.svg" },
   { name: "AMRI", logo: "/Chemical_logo/aa.webp" },
   { name: "Alufluoride", logo: "/Chemical_logo/at.webp" },
-  { name: "Krebs", logo: "/Chemical_logo/krebs.svg" },
-  { name: "Alivira", logo: "/Chemical_logo/ala.svg" },
+  { name: "Krebs", logo: "/logos/krebs.svg" },
+  { name: "Alivira", logo: "/Chemical_logo/ala.webp" },
   { name: "Omya", logo: "/Chemical_logo/omya.webp" }
 ];
 
 export default function ClientelePage() {
   return (
-    <div className="min-h-screen bg-white font-afaca pt-4 pb-24 text-[#1A3013]">
+    <div className="min-h-screen bg-white font-sans pt-4 pb-24 text-[#111111]">
       <main className="max-w-7xl mx-auto px-6 lg:px-12">
 
         {/* HERO */}
         <section className="py-16 md:py-24 text-center max-w-4xl mx-auto space-y-4 border-b border-black/5">
-          <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <span className="text-xs font-mono font-bold tracking-[0.25em] text-[#1A3013] uppercase block mb-3">
+          <div>
+            <span className="text-xs font-sans font-bold tracking-[0.25em] text-[#111111] uppercase block mb-3">
               Trusted Partnerships
             </span>
-            <h1 className="text-4xl sm:text-6xl md:text-7xl font-black text-[#1A3013] uppercase leading-none tracking-tighter">
+            <h1 className="text-lg sm:text-xl font-bold text-[#111111] uppercase leading-none tracking-tighter">
               Clientele
             </h1>
-          </motion.div>
+          </div>
         </section>
 
         {/* FOOD & FMCG SECTION */}
         <section className="py-16 border-b border-black/5">
           <div className="flex items-center gap-3 mb-10">
             <div>
-              <h2 className="text-2xl sm:text-3xl font-black text-[#1A3013] uppercase tracking-tight">
+              <h2 className="text-lg sm:text-xl font-bold text-[#111111] uppercase tracking-tight">
                 Major Clients in Food & FMCG
               </h2>
             </div>
@@ -151,12 +150,12 @@ export default function ClientelePage() {
               <div
                 key={client.name}
                 title={client.name}
-                className="bg-white p-4 sm:p-6 flex items-center justify-center min-h-[110px] sm:min-h-[130px] h-[110px] sm:h-[130px] group shadow-xs hover:-translate-y-1"
+                className="bg-white p-4 sm:p-6 flex items-center justify-center min-h-[110px] sm:min-h-[130px] h-[110px] sm:h-[130px] group shadow-xs"
               >
                 <img
                   src={client.logo}
                   alt={client.name}
-                  className="max-h-16 sm:max-h-20 max-w-[140px] sm:max-w-[170px] w-auto h-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                  className="max-h-16 sm:max-h-20 max-w-[140px] sm:max-w-[170px] w-auto h-auto object-contain"
                 />
               </div>
             ))}
@@ -167,7 +166,7 @@ export default function ClientelePage() {
         <section className="py-16 border-b border-black/5">
           <div className="flex items-center gap-3 mb-10">
             <div>
-              <h2 className="text-2xl sm:text-3xl font-black text-[#1A3013] uppercase tracking-tight">
+              <h2 className="text-lg sm:text-xl font-bold text-[#111111] uppercase tracking-tight">
                 Major Clients in Pharma & Chemicals
               </h2>
             </div>
@@ -178,12 +177,12 @@ export default function ClientelePage() {
               <div
                 key={client.name}
                 title={client.name}
-                className="bg-white p-4 sm:p-6 flex items-center justify-center min-h-[200px] sm:min-h-[230px] h-[210px] sm:h-[230px] group shadow-xs hover:-translate-y-1"
+                className="bg-white p-4 sm:p-6 flex items-center justify-center min-h-[200px] sm:min-h-[230px] h-[210px] sm:h-[230px] group shadow-xs"
               >
                 <img
                   src={client.logo}
                   alt={client.name}
-                  className="max-h-20 sm:max-h-24 max-w-[240px] sm:max-w-[170px] w-auto h-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                  className="max-h-20 sm:max-h-24 max-w-[240px] sm:max-w-[170px] w-auto h-auto object-contain"
                 />
               </div>
             ))}

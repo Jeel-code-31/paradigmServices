@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { 
   Cog, Layers, Building2, CheckCircle2, Globe, 
   Briefcase, ShieldCheck, Zap,
@@ -92,22 +91,22 @@ export default function AboutUs() {
   ];
 
   return (
-    <main className="min-h-screen bg-white text-[#1A3013] font-afaca">
+    <main className="min-h-screen bg-white text-[#111111] font-sans">
       
       {/* 1. HERO HEADER */}
       <section className="py-20 md:py-28 bg-[#fbfcf9] border-b border-black/5">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <span className="text-xs font-mono font-bold tracking-[0.25em] text-[#1A3013] uppercase block mb-3">
+          <div>
+            <span className="text-xs font-sans font-bold tracking-[0.25em] text-[#111111] uppercase block mb-3">
               About Paradigm
             </span>
-            <h1 className="text-4xl sm:text-6xl md:text-7xl font-black text-[#1A3013] leading-none tracking-tighter uppercase mb-6 font-black">
+            <h1 className="text-lg sm:text-xl font-bold text-[#111111] leading-none tracking-tighter uppercase mb-6 font-bold">
               Engineering the Future <br />
-              <span className="text-green-800">of Manufacturing.</span>
+              <span className="text-[#2e7d32]">of Manufacturing.</span>
             </h1>
             <div className="w-24 h-1.5 bg-[#1A3013] mb-8 rounded-full" />
-            <div className="max-w-4xl space-y-4 text-lg md:text-xl text-gray-700 leading-relaxed font-medium">
-              <p className="font-bold text-[#1A3013] text-xl md:text-2xl">
+            <div className="max-w-4xl space-y-4 text-lg md:text-xl text-[#333333] leading-relaxed font-medium">
+              <p className="font-bold text-[#111111] text-base sm:text-lg">
                 Helping organizations design, build, improve and sustain world-class manufacturing facilities.
               </p>
               <p>
@@ -117,17 +116,17 @@ export default function AboutUs() {
                 Whether you are developing a new product, planning a greenfield factory, expanding an existing facility, improving operational performance or preparing for global regulatory compliance, Paradigm brings together strategy, engineering, food safety, digital transformation and operational excellence under one roof.
               </p>
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
       {/* 2. WHAT SETS US APART */}
       <section className="py-24 max-w-7xl mx-auto px-6 md:px-12 border-b border-black/5">
         <div className="mb-16">
-          <span className="text-xs font-mono font-bold tracking-[0.25em] text-[#1A3013] uppercase block mb-3">
+          <span className="text-xs font-sans font-bold tracking-[0.25em] text-[#111111] uppercase block mb-3">
             Why Us
           </span>
-          <h2 className="text-3xl sm:text-5xl font-black text-[#1A3013] tracking-tight uppercase leading-none font-black">
+          <h2 className="text-xl sm:text-2xl font-bold text-[#111111] tracking-tight uppercase leading-none">
             What Sets Us Apart
           </h2>
           <div className="w-20 h-1.5 bg-[#1A3013] mt-4 rounded-full" />
@@ -139,19 +138,19 @@ export default function AboutUs() {
             return (
               <div
                 key={i}
-                className="bg-white p-8 rounded-3xl border-2 border-black/10 hover:border-[#1A3013] transition-all duration-300 shadow-sm hover:shadow-xl flex flex-col justify-between group"
+                className="bg-white p-8 rounded-3xl border-2 border-black/10 hover:border-[#1A3013] shadow-sm flex flex-col justify-between group"
               >
                 <div>
-                  <div className="w-14 h-14 bg-[#1A3013]/5 border border-[#1A3013]/20 rounded-2xl flex items-center justify-center text-[#1A3013] mb-6 group-hover:bg-[#1A3013] group-hover:text-white transition-colors duration-300">
+                  <div className="w-14 h-14 bg-[#1A3013]/5 border border-[#1A3013]/20 rounded-2xl flex items-center justify-center text-[#111111] mb-6 group-hover:bg-[#1A3013] group-hover:text-white">
                     <Icon className="w-7 h-7" />
                   </div>
-                  <span className="text-xs font-mono font-bold text-gray-400 uppercase tracking-widest block mb-2">
+                  <span className="text-xs font-sans font-bold text-gray-400 uppercase tracking-widest block mb-2">
                     0{i + 1}
                   </span>
-                  <h3 className="text-lg font-black text-[#1A3013] uppercase tracking-tight font-black mb-3 leading-snug">
+                  <h3 className="text-lg font-bold text-[#111111] uppercase tracking-tight font-bold mb-3 leading-snug">
                     {pillar.title}
                   </h3>
-                  <p className="text-sm text-gray-650 leading-relaxed">
+                  <p className="text-sm text-[#333333] leading-relaxed">
                     {pillar.detail}
                   </p>
                 </div>
@@ -165,10 +164,10 @@ export default function AboutUs() {
       <section className="py-20 bg-[#f8faf5] border-b border-black/5 px-6 md:px-12">
         <div className="max-w-7xl mx-auto">
           <div className="max-w-3xl mb-12">
-            <span className="text-xs font-mono font-bold tracking-[0.25em] text-[#1A3013] uppercase block mb-3">
+            <span className="text-xs font-sans font-bold tracking-[0.25em] text-[#111111] uppercase block mb-3">
               Multidisciplinary Strength
             </span>
-            <h2 className="text-3xl sm:text-4xl font-black text-[#1A3013] uppercase tracking-tight font-black">
+            <h2 className="text-xl sm:text-2xl font-bold text-[#111111] uppercase tracking-tight font-bold">
               Five Specialized Practices Under One Roof
             </h2>
             <div className="w-20 h-1.5 bg-[#1A3013] mt-4 rounded-full" />
@@ -176,36 +175,36 @@ export default function AboutUs() {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             <div className="bg-white p-6 rounded-2xl border border-black/10">
-              <Compass className="w-8 h-8 text-[#1A3013] mb-4" />
-              <h3 className="text-lg font-black text-[#1A3013] uppercase mb-2">1. Strategy & Technical Advisory</h3>
-              <p className="text-sm text-gray-650">De-risking investments, feasibility studies, product and process development, and technology sourcing.</p>
+              <Compass className="w-8 h-8 text-[#111111] mb-4" />
+              <h3 className="text-lg font-bold text-[#111111] uppercase mb-2">1. Strategy & Technical Advisory</h3>
+              <p className="text-sm text-[#333333]">De-risking investments, feasibility studies, product and process development, and technology sourcing.</p>
             </div>
             <div className="bg-white p-6 rounded-2xl border border-black/10">
-              <Building2 className="w-8 h-8 text-[#1A3013] mb-4" />
-              <h3 className="text-lg font-black text-[#1A3013] uppercase mb-2">2. Factory Design & EPCM Solutions</h3>
-              <p className="text-sm text-gray-650">80+ engineering professionals alongside sister concern Zen Consultech across 11 engineering disciplines from concept to commissioning.</p>
+              <Building2 className="w-8 h-8 text-[#111111] mb-4" />
+              <h3 className="text-lg font-bold text-[#111111] uppercase mb-2">2. Factory Design & EPCM Solutions</h3>
+              <p className="text-sm text-[#333333]">80+ engineering professionals alongside sister concern Zen Consultech across 11 engineering disciplines from concept to commissioning.</p>
             </div>
             <div className="bg-white p-6 rounded-2xl border border-black/10">
-              <ShieldCheck className="w-8 h-8 text-[#1A3013] mb-4" />
-              <h3 className="text-lg font-black text-[#1A3013] uppercase mb-2">3. Food Safety, GMP & Regulatory</h3>
-              <p className="text-sm text-gray-650">GFSI schemes (FSSC 22000, BRCGS), US FDA, EU, and FSSAI audit readiness and hygienic engineering.</p>
+              <ShieldCheck className="w-8 h-8 text-[#111111] mb-4" />
+              <h3 className="text-lg font-bold text-[#111111] uppercase mb-2">3. Food Safety, GMP & Regulatory</h3>
+              <p className="text-sm text-[#333333]">GFSI schemes (FSSC 22000, BRCGS), US FDA, EU, and FSSAI audit readiness and hygienic engineering.</p>
             </div>
             <div className="bg-white p-6 rounded-2xl border border-black/10">
-              <Scale className="w-8 h-8 text-[#1A3013] mb-4" />
-              <h3 className="text-lg font-black text-[#1A3013] uppercase mb-2">4. Food Regulatory & Legal Advisory</h3>
-              <p className="text-sm text-gray-650">Specialised legal advisory via Paradigm Law Associates covering licensing, enforcement, sampling, and litigation support.</p>
+              <Scale className="w-8 h-8 text-[#111111] mb-4" />
+              <h3 className="text-lg font-bold text-[#111111] uppercase mb-2">4. Food Regulatory & Legal Advisory</h3>
+              <p className="text-sm text-[#333333]">Specialised legal advisory via Paradigm Law Associates covering licensing, enforcement, sampling, and litigation support.</p>
             </div>
             <div className="bg-white p-6 rounded-2xl border border-black/10 md:col-span-2 lg:col-span-2">
-              <Cpu className="w-8 h-8 text-[#1A3013] mb-4" />
-              <h3 className="text-lg font-black text-[#1A3013] uppercase mb-2">5. Operational Excellence & Smart Manufacturing</h3>
-              <p className="text-sm text-gray-650">Delivered via Paradigm Excellence Services LLP with resident consultants on-site driving Lean Six Sigma, WCM, 5S, Kaizen, and Industry 4.0 IoT factory integration.</p>
+              <Cpu className="w-8 h-8 text-[#111111] mb-4" />
+              <h3 className="text-lg font-bold text-[#111111] uppercase mb-2">5. Operational Excellence & Smart Manufacturing</h3>
+              <p className="text-sm text-[#333333]">Delivered via Paradigm Excellence Services LLP with resident consultants on-site driving Lean Six Sigma, WCM, 5S, Kaizen, and Industry 4.0 IoT factory integration.</p>
             </div>
           </div>
 
           <div className="mt-8 text-center sm:text-left">
             <Link
               href="/about-us/team"
-              className="inline-flex items-center gap-2 text-sm font-bold text-[#1A3013] hover:underline uppercase tracking-wider"
+              className="inline-flex items-center gap-2 text-sm font-bold text-[#111111] hover:underline uppercase tracking-wider"
             >
               <span>Explore Our Team & Engineering Structure</span>
               <ArrowRight className="w-4 h-4" />
@@ -217,17 +216,17 @@ export default function AboutUs() {
       {/* 4. FOOD REGULATORY & LEGAL ADVISORY - DETAILED */}
       <section className="py-24 max-w-7xl mx-auto px-6 md:px-12 border-b border-black/5">
         <div className="max-w-3xl mb-16">
-          <span className="text-xs font-mono font-bold tracking-[0.25em] text-[#1A3013] uppercase block mb-3">
+          <span className="text-xs font-sans font-bold tracking-[0.25em] text-[#111111] uppercase block mb-3">
             Specialized Legal Arm
           </span>
-          <h2 className="text-3xl sm:text-5xl font-black text-[#1A3013] tracking-tight uppercase leading-tight font-black">
+          <h2 className="text-xl sm:text-2xl font-bold text-[#111111] tracking-tight uppercase leading-tight">
             Food Regulatory & Legal Advisory
           </h2>
           <div className="w-20 h-1.5 bg-[#1A3013] mt-4 rounded-full" />
-          <p className="mt-4 text-lg text-gray-700 leading-relaxed font-bold">
+          <p className="mt-4 text-lg text-[#333333] leading-relaxed font-bold">
             End-to-end legal and regulatory support.
           </p>
-          <p className="mt-2 text-base text-gray-700 leading-relaxed">
+          <p className="mt-2 text-base text-[#333333] leading-relaxed">
             Beyond technical compliance, Paradigm offers specialised legal and regulatory support for food businesses through our sister concern <strong>Paradigm Law Associates</strong> — enabling clients to effectively manage regulatory inspections, enforcement actions and legal proceedings under food laws.
           </p>
         </div>
@@ -238,22 +237,22 @@ export default function AboutUs() {
             return (
               <div 
                 key={reg.title}
-                className="bg-white p-8 rounded-3xl border-2 border-black/10 hover:border-[#1A3013] transition-all duration-300 shadow-sm hover:shadow-xl flex flex-col justify-between"
+                className="bg-white p-8 rounded-3xl border-2 border-black/10 hover:border-[#1A3013] shadow-sm flex flex-col justify-between"
               >
                 <div>
-                  <div className="w-14 h-14 bg-[#1A3013]/5 border border-[#1A3013]/20 rounded-2xl flex items-center justify-center text-[#1A3013] mb-6">
+                  <div className="w-14 h-14 bg-[#1A3013]/5 border border-[#1A3013]/20 rounded-2xl flex items-center justify-center text-[#111111] mb-6">
                     <Icon className="w-7 h-7" />
                   </div>
-                  <span className="text-xs font-mono font-bold text-gray-400 uppercase tracking-widest block mb-2">
+                  <span className="text-xs font-sans font-bold text-gray-400 uppercase tracking-widest block mb-2">
                     Area 0{idx + 1}
                   </span>
-                  <h3 className="text-xl font-black text-[#1A3013] uppercase tracking-tight font-black mb-4">
+                  <h3 className="text-xl font-bold text-[#111111] uppercase tracking-tight font-bold mb-4">
                     {reg.title}
                   </h3>
                   <ul className="space-y-2.5">
                     {reg.points.map((pt, pIdx) => (
-                      <li key={pIdx} className="flex items-start gap-2 text-xs sm:text-sm text-gray-650">
-                        <CheckCircle2 className="w-4 h-4 text-[#1A3013] shrink-0 mt-0.5" />
+                      <li key={pIdx} className="flex items-start gap-2 text-xs sm:text-sm text-[#333333]">
+                        <CheckCircle2 className="w-4 h-4 text-[#111111] shrink-0 mt-0.5" />
                         <span>{pt}</span>
                       </li>
                     ))}
@@ -274,10 +273,10 @@ export default function AboutUs() {
           <div className="w-16 h-16 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center mx-auto text-white">
             <HeartHandshake className="w-8 h-8" />
           </div>
-          <span className="text-xs font-mono font-bold tracking-[0.3em] uppercase text-[#BAC291]">
+          <span className="text-xs font-sans font-bold tracking-[0.3em] uppercase text-[#BAC291]">
             Our Promise
           </span>
-          <h2 className="text-2xl md:text-4xl font-black uppercase tracking-tight font-black">
+          <h2 className="text-base sm:text-lg font-bold uppercase tracking-tight font-bold">
             Every client is unique. Every project presents different challenges.
           </h2>
           <div className="w-16 h-1 bg-[#BAC291] mx-auto rounded-full" />
@@ -287,13 +286,13 @@ export default function AboutUs() {
           <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
               href="/contact-us"
-              className="w-full sm:w-auto bg-white text-[#1A3013] px-8 py-4 rounded-xl font-bold uppercase tracking-wider hover:bg-gray-100 transition-colors shadow-lg text-sm"
+              className="w-full sm:w-auto bg-white text-[#111111] px-8 py-4 rounded-xl font-bold uppercase tracking-wider hover:bg-gray-100 shadow-lg text-sm"
             >
               Talk to our team
             </Link>
             <Link
               href="/our-service"
-              className="w-full sm:w-auto border border-white/30 text-white px-8 py-4 rounded-xl font-bold uppercase tracking-wider hover:bg-white/10 transition-colors text-sm"
+              className="w-full sm:w-auto border border-white/30 text-white px-8 py-4 rounded-xl font-bold uppercase tracking-wider hover:bg-white/10 text-sm"
             >
               Explore Our Services
             </Link>

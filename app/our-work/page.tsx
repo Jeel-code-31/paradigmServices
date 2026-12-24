@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { 
   Building2, 
   Clock, 
@@ -137,35 +136,35 @@ export default function OurWorkPage() {
   const [activeProject, setActiveProject] = useState<Project | null>(null);
 
   return (
-    <div className="min-h-screen bg-white font-afaca pt-4 pb-24 text-[#1A3013]">
+    <div className="min-h-screen bg-white font-sans pt-4 pb-24 text-[#111111]">
       <main className="max-w-7xl mx-auto px-6 lg:px-12">
         
         {/* HERO */}
         <section className="py-20 md:py-28 text-center max-w-4xl mx-auto space-y-6 border-b border-black/5">
-          <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <span className="text-xs font-mono font-bold tracking-[0.25em] text-[#1A3013] uppercase block mb-3">
+          <div>
+            <span className="text-xs font-sans font-bold tracking-[0.25em] text-[#111111] uppercase block mb-3">
               PAGE 10 • Track Record & Projects
             </span>
-            <h1 className="text-4xl sm:text-6xl md:text-7xl font-black text-[#1A3013] uppercase leading-none tracking-tighter font-black">
+            <h1 className="text-lg sm:text-xl font-bold text-[#111111] uppercase leading-none tracking-tighter font-bold">
               Our Work.
             </h1>
             <div className="w-24 h-1.5 bg-[#1A3013] mx-auto mt-4 rounded-full" />
-            <p className="mt-6 text-xl sm:text-2xl font-bold text-gray-800 leading-snug">
+            <p className="mt-6 text-base sm:text-lg font-bold text-gray-800 leading-snug">
               Over 500 consulting and engineering assignments delivered across two decades.
             </p>
-            <p className="text-base sm:text-lg text-gray-650 leading-relaxed max-w-3xl mx-auto">
+            <p className="text-base sm:text-lg text-[#333333] leading-relaxed max-w-3xl mx-auto">
               We partner with industry leaders to design, build, and modernize world-class manufacturing plants that set global benchmarks in hygiene, productivity, and engineering precision.
             </p>
-          </motion.div>
+          </div>
         </section>
 
         {/* FEATURED CASE STUDIES */}
         <section className="py-20 space-y-16 border-b border-black/5">
           <div className="mb-8">
-            <span className="text-xs font-mono font-bold tracking-[0.25em] text-[#1A3013] uppercase block mb-2">
+            <span className="text-xs font-sans font-bold tracking-[0.25em] text-[#111111] uppercase block mb-2">
               Signature Projects
             </span>
-            <h2 className="text-3xl sm:text-4xl font-black text-[#1A3013] uppercase tracking-tight font-black">
+            <h2 className="text-xl sm:text-2xl font-bold text-[#111111] uppercase tracking-tight font-bold">
               Featured Manufacturing Facilities
             </h2>
             <div className="w-16 h-1 bg-[#1A3013] mt-3 rounded-full" />
@@ -173,13 +172,9 @@ export default function OurWorkPage() {
 
           <div className="space-y-12">
             {featuredProjects.map((project, idx) => (
-              <motion.article 
+              <article 
                 key={project.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: idx * 0.1 }}
-                className="bg-white rounded-3xl border-2 border-black/10 hover:border-[#1A3013] overflow-hidden transition-all duration-300 shadow-sm hover:shadow-2xl flex flex-col lg:flex-row"
+                className="bg-white rounded-3xl border-2 border-black/10 hover:border-[#1A3013] overflow-hidden shadow-sm flex flex-col lg:flex-row"
               >
                 <div className="lg:w-2/5 relative min-h-[300px] lg:min-h-full bg-gray-100">
                   <img 
@@ -188,17 +183,17 @@ export default function OurWorkPage() {
                     className="w-full h-full object-cover" 
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent lg:hidden" />
-                  <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider text-[#1A3013]">
+                  <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-xs font-sans font-bold uppercase tracking-wider text-[#111111]">
                     {project.category}
                   </div>
                 </div>
 
                 <div className="lg:w-3/5 p-8 md:p-12 flex flex-col justify-between space-y-6">
                   <div>
-                    <span className="text-xs font-mono font-bold text-gray-400 uppercase tracking-widest block mb-1">
+                    <span className="text-xs font-sans font-bold text-gray-400 uppercase tracking-widest block mb-1">
                       Case Study 0{idx + 1} • {project.location}
                     </span>
-                    <h3 className="text-3xl font-black text-[#1A3013] uppercase tracking-tight font-black mb-4">
+                    <h3 className="text-xl font-bold text-[#111111] uppercase tracking-tight font-bold mb-4">
                       {project.client}
                     </h3>
 
@@ -206,36 +201,36 @@ export default function OurWorkPage() {
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 p-4 rounded-2xl bg-[#f8faf5] border border-black/5 mb-6">
                       {project.cost && (
                         <div>
-                          <span className="text-[11px] font-mono text-gray-500 uppercase tracking-wider block">Project Cost</span>
-                          <span className="text-sm sm:text-base font-black text-[#1A3013]">{project.cost}</span>
+                          <span className="text-[11px] font-sans text-[#444444] uppercase tracking-wider block">Project Cost</span>
+                          <span className="text-sm sm:text-base font-bold text-[#111111]">{project.cost}</span>
                         </div>
                       )}
                       {project.area && (
                         <div>
-                          <span className="text-[11px] font-mono text-gray-500 uppercase tracking-wider block">Built-up Area</span>
-                          <span className="text-sm sm:text-base font-black text-[#1A3013]">{project.area}</span>
+                          <span className="text-[11px] font-sans text-[#444444] uppercase tracking-wider block">Built-up Area</span>
+                          <span className="text-sm sm:text-base font-bold text-[#111111]">{project.area}</span>
                         </div>
                       )}
                       {project.duration && (
                         <div>
-                          <span className="text-[11px] font-mono text-gray-500 uppercase tracking-wider block">Duration</span>
-                          <span className="text-sm sm:text-base font-black text-[#1A3013]">{project.duration}</span>
+                          <span className="text-[11px] font-sans text-[#444444] uppercase tracking-wider block">Duration</span>
+                          <span className="text-sm sm:text-base font-bold text-[#111111]">{project.duration}</span>
                         </div>
                       )}
                     </div>
 
-                    <p className="text-base text-gray-750 font-medium mb-6">
+                    <p className="text-base text-[#222222] font-medium mb-6">
                       {project.summary}
                     </p>
 
                     <div>
-                      <h4 className="text-xs font-mono font-bold uppercase tracking-widest text-gray-400 mb-3">
+                      <h4 className="text-xs font-sans font-bold uppercase tracking-widest text-gray-400 mb-3">
                         Project Highlights:
                       </h4>
                       <ul className="space-y-2">
                         {project.highlights.map((h, hIdx) => (
-                          <li key={hIdx} className="flex items-start gap-2.5 text-xs sm:text-sm text-gray-700">
-                            <CheckCircle2 className="w-4 h-4 text-[#1A3013] shrink-0 mt-0.5" />
+                          <li key={hIdx} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#333333]">
+                            <CheckCircle2 className="w-4 h-4 text-[#111111] shrink-0 mt-0.5" />
                             <span>{h}</span>
                           </li>
                         ))}
@@ -243,7 +238,7 @@ export default function OurWorkPage() {
                     </div>
                   </div>
                 </div>
-              </motion.article>
+              </article>
             ))}
           </div>
         </section>
@@ -251,10 +246,10 @@ export default function OurWorkPage() {
         {/* ADDITIONAL KEY PROJECTS */}
         <section className="py-20 border-b border-black/5">
           <div className="mb-12">
-            <span className="text-xs font-mono font-bold tracking-[0.25em] text-[#1A3013] uppercase block mb-2">
+            <span className="text-xs font-sans font-bold tracking-[0.25em] text-[#111111] uppercase block mb-2">
               Broad Portfolio
             </span>
-            <h2 className="text-3xl sm:text-4xl font-black text-[#1A3013] uppercase tracking-tight font-black">
+            <h2 className="text-xl sm:text-2xl font-bold text-[#111111] uppercase tracking-tight font-bold">
               Additional Landmark Projects
             </h2>
             <div className="w-16 h-1 bg-[#1A3013] mt-3 rounded-full" />
@@ -264,17 +259,17 @@ export default function OurWorkPage() {
             {additionalProjects.map((p, idx) => (
               <div 
                 key={p.name}
-                className="bg-[#fbfcf9] p-6 rounded-2xl border border-black/10 hover:border-[#1A3013] transition-all flex flex-col justify-between"
+                className="bg-[#fbfcf9] p-6 rounded-2xl border border-black/10 hover:border-[#1A3013] flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center gap-2 mb-2">
-                    <Factory className="w-5 h-5 text-[#1A3013]" />
-                    <span className="text-xs font-mono font-bold text-gray-400 uppercase">Project 0{idx + 1}</span>
+                    <Factory className="w-5 h-5 text-[#111111]" />
+                    <span className="text-xs font-sans font-bold text-gray-400 uppercase">Project 0{idx + 1}</span>
                   </div>
-                  <h3 className="text-xl font-black text-[#1A3013] uppercase tracking-tight font-black mb-2">
+                  <h3 className="text-xl font-bold text-[#111111] uppercase tracking-tight font-bold mb-2">
                     {p.name}
                   </h3>
-                  <p className="text-sm text-gray-650">
+                  <p className="text-sm text-[#333333]">
                     {p.detail}
                   </p>
                 </div>
@@ -286,7 +281,7 @@ export default function OurWorkPage() {
         {/* CTA */}
         <section className="py-16 text-center">
           <div className="bg-[#1A3013] text-white p-10 md:p-14 rounded-3xl max-w-4xl mx-auto space-y-4">
-            <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tight font-black">
+            <h2 className="text-lg sm:text-xl font-bold uppercase tracking-tight font-bold">
               Ready to create your next landmark facility?
             </h2>
             <p className="text-white/80 text-sm sm:text-base max-w-2xl mx-auto">
@@ -295,7 +290,7 @@ export default function OurWorkPage() {
             <div className="pt-4">
               <Link
                 href="/contact-us"
-                className="inline-flex items-center gap-2 bg-white text-[#1A3013] px-8 py-3.5 rounded-xl font-bold uppercase tracking-wider text-xs hover:bg-gray-100 transition-colors shadow-lg"
+                className="inline-flex items-center gap-2 bg-white text-[#111111] px-8 py-3.5 rounded-xl font-bold uppercase tracking-wider text-xs hover:bg-gray-100 shadow-lg"
               >
                 <span>Discuss Your Project Scope</span>
                 <ArrowRight className="w-4 h-4" />

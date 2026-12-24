@@ -1,12 +1,11 @@
 "use client"
 
-import { motion } from "framer-motion";
 import { Factory, FlaskConical, Boxes, Package, UtensilsCrossed, CheckCircle2 } from "lucide-react";
 
 const sectors = [
   {
     title: "Food & Beverage Manufacturing",
-    icon: <Factory className="w-8 h-8 text-[#1A3013]" />,
+    icon: <Factory className="w-8 h-8 text-[#111111]" />,
     items: [
       "Biscuits & Confectionery",
       "Dairies",
@@ -21,7 +20,7 @@ const sectors = [
   },
   {
     title: "Pharmaceuticals & Chemicals",
-    icon: <FlaskConical className="w-8 h-8 text-[#1A3013]" />,
+    icon: <FlaskConical className="w-8 h-8 text-[#111111]" />,
     items: [
       "API & bulk drugs",
       "Chemicals",
@@ -30,7 +29,7 @@ const sectors = [
   },
   {
     title: "Warehousing & cold chain",
-    icon: <Boxes className="w-8 h-8 text-[#1A3013]" />,
+    icon: <Boxes className="w-8 h-8 text-[#111111]" />,
     items: [
       "Warehousing",
       "Cold storage"
@@ -38,7 +37,7 @@ const sectors = [
   },
   {
     title: "Packaging",
-    icon: <Package className="w-8 h-8 text-[#1A3013]" />,
+    icon: <Package className="w-8 h-8 text-[#111111]" />,
     items: [
       "Paper",
       "Plastic"
@@ -46,7 +45,7 @@ const sectors = [
   },
   {
     title: "Food Services",
-    icon: <UtensilsCrossed className="w-8 h-8 text-[#1A3013]" />,
+    icon: <UtensilsCrossed className="w-8 h-8 text-[#111111]" />,
     items: [
       "Hotel & Restaurants",
       "Cafeterias"
@@ -80,65 +79,52 @@ export default function Sectors() {
   return (
     <section className="py-20 md:py-32 !bg-paradigm-bg px-6 md:px-16" id="sectors">
       <div className="max-w-7xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
+        <div
           className="text-center mb-16"
         >
-          <h2 className="text-4xl md:text-6xl font-black text-[#1A3013] mb-6 tracking-tighter font-black">
+          <h2 className="text-lg sm:text-xl font-bold text-[#111111] mb-6 tracking-tighter font-bold">
             Industries We Serve
           </h2>
          <div className="w-24 h-2 bg-[#BAC291] mx-auto rounded-full mb-8"></div>
-          <p className="text-xl text-[#1A3013]/70 font-afaca max-w-2xl mx-auto">
+          <p className="text-xl text-[#333333] font-sans max-w-2xl mx-auto">
            We have undertaken consulting and engineering assignments across a wide specturm of manufacturing and allied sectors.
           </p>
-        </motion.div>
+        </div>
 
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
+        <div
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
         >
           {sectors.map((sector, index) => (
-            <motion.div
+            <div
               key={index}
-              variants={itemVariants}
-              whileHover={{ 
-                y: -10,
-                backgroundColor: "rgba(255, 255, 255, 0.8)",
-              }}
-              className={`p-8 rounded-[2.5rem] bg-white/40 backdrop-blur-sm border border-black/50 transition-all duration-300 flex flex-col h-full group ${
+              className={`p-8 rounded-[2.5rem] bg-white/40 backdrop-blur-sm border border-black/50 flex flex-col h-full group ${
                 index === 0 ? "md:col-span-2 lg:col-span-1" : ""
               }`}
             >
               <div className="mb-6 flex items-center justify-between">
-                <div className="p-4 rounded-2xl bg-[#BAC291]/20 group-hover:bg-[#BAC291]/40 transition-colors">
+                <div className="p-4 rounded-2xl bg-[#BAC291]/20 group-hover:bg-[#BAC291]/40">
                   {sector.icon}
                 </div>
-                <div className="h-[1px] flex-grow bg-gradient-to-r from-transparent via-[#1A3013]/10 to-transparent mx-4 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                <div className="h-[1px] flex-grow bg-gradient-to-r from-transparent via-[#1A3013]/10 to-transparent mx-4 opacity-0 group-hover:opacity-100"></div>
               </div>
               
-              <h3 className="text-xl font-black text-[#1A3013] mb-6 font-black uppercase tracking-tight">
+              <h3 className="text-xl font-bold text-[#111111] mb-6 font-bold uppercase tracking-tight">
                 {sector.title}
               </h3>
               
-              <ul className="space-y-4 flex-grow font-afaca">
+              <ul className="space-y-4 flex-grow font-sans">
                 {sector.items.map((item, idx) => (
                   <li key={idx} className="flex items-start gap-3 group/item">
-                    <CheckCircle2 className="w-5 h-5 text-[#BAC291] mt-0.5 shrink-0 transition-transform group-hover/item:scale-120" />
-                    <span className="text-[#1A3013]/80 font-semibold text-sm md:text-base transition-colors group-hover/item:text-[#1A3013]">
+                    <CheckCircle2 className="w-5 h-5 text-[#BAC291] mt-0.5 shrink-0 group-hover/item:scale-120" />
+                    <span className="text-[#333333] font-semibold text-sm md:text-base group-hover/item:text-[#111111]">
                       {item}
                     </span>
                   </li>
                 ))}
               </ul>
-            </motion.div>
+            </div>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

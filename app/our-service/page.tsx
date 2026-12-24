@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { Compass, Building2, ShieldCheck, Scale, Cpu, ArrowRight, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 
@@ -112,64 +111,60 @@ const servicesList: ServiceHubItem[] = [
 
 export default function OurServicesHub() {
   return (
-    <div className="min-h-screen bg-white font-afaca pt-4 pb-24 text-[#1A3013]">
+    <div className="min-h-screen bg-white font-sans pt-4 pb-24 text-[#111111]">
       <main className="max-w-7xl mx-auto px-6 lg:px-12">
         
         {/* HERO SECTION */}
         <section className="py-20 md:py-28 text-center max-w-4xl mx-auto space-y-6 border-b border-black/5">
-          <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <span className="text-xs font-mono font-bold tracking-[0.25em] text-[#1A3013] uppercase block mb-3">
+          <div>
+            <span className="text-xs font-sans font-bold tracking-[0.25em] text-[#111111] uppercase block mb-3">
               One Partner. Complete Transformation.
             </span>
-            <h1 className="text-4xl sm:text-6xl md:text-7xl font-black text-[#1A3013] uppercase leading-none tracking-tighter font-black">
+            <h1 className="text-lg sm:text-xl font-bold text-[#111111] uppercase leading-none tracking-tighter font-bold">
               Our Services
             </h1>
             <div className="w-24 h-1.5 bg-[#1A3013] mx-auto mt-4 rounded-full" />
-            <p className="mt-6 text-xl md:text-2xl text-gray-700 font-bold leading-relaxed">
+            <p className="mt-6 text-base sm:text-lg text-[#333333] font-bold leading-relaxed">
               We transform food, beverage, pharmaceutical and process industries — from concept to world-class operations.
             </p>
-            <p className="text-base sm:text-lg text-gray-650 leading-relaxed max-w-3xl mx-auto">
+            <p className="text-base sm:text-lg text-[#333333] leading-relaxed max-w-3xl mx-auto">
               From feasibility studies to commissioning and operational transformation, we partner with clients throughout the complete manufacturing lifecycle — delivering technically sound, commercially viable and globally compliant solutions.
             </p>
-          </motion.div>
+          </div>
         </section>
 
         {/* SERVICES LIST */}
         <section className="py-20 space-y-12">
           {servicesList.map((service, idx) => (
-            <motion.article
+            <article
               key={service.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: idx * 0.1 }}
-              className="bg-white rounded-3xl border-2 border-black/10 hover:border-[#1A3013] p-8 md:p-12 transition-all duration-300 shadow-sm hover:shadow-2xl flex flex-col lg:flex-row gap-8 lg:gap-12 justify-between"
+              className="bg-white rounded-3xl border-2 border-black/10 hover:border-[#1A3013] p-8 md:p-12 shadow-sm flex flex-col lg:flex-row gap-8 lg:gap-12 justify-between"
             >
               <div className="lg:w-2/3 space-y-4">
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-xl bg-[#1A3013]/5 border border-[#1A3013]/20 flex items-center justify-center text-[#1A3013]">
+                  <div className="w-12 h-12 rounded-xl bg-[#1A3013]/5 border border-[#1A3013]/20 flex items-center justify-center text-[#111111]">
                     {service.icon}
                   </div>
                   <div>
-                    <span className="text-xs font-mono font-bold text-gray-400 uppercase tracking-widest block">
+                    <span className="text-xs font-sans font-bold text-gray-400 uppercase tracking-widest block">
                       Service {service.number} • {service.tag}
                     </span>
-                    <h2 className="text-2xl sm:text-3xl font-black text-[#1A3013] uppercase tracking-tight font-black">
+                    <h2 className="text-lg sm:text-xl font-bold text-[#111111] uppercase tracking-tight font-bold">
                       {service.title}
                     </h2>
                   </div>
                 </div>
 
-                <p className="text-sm sm:text-base font-bold text-green-900 italic pt-1">
+                <p className="text-sm sm:text-base font-bold text-[#2e7d32] italic pt-1">
                   {service.tagline}
                 </p>
 
-                <p className="text-base sm:text-lg text-gray-700 leading-relaxed">
+                <p className="text-base sm:text-lg text-[#333333] leading-relaxed">
                   {service.desc}
                 </p>
 
                 {service.sisterConcern && (
-                  <p className="text-xs sm:text-sm text-gray-600 bg-[#f8faf5] p-3 rounded-xl border border-black/5 italic">
+                  <p className="text-xs sm:text-sm text-[#333333] bg-[#f8faf5] p-3 rounded-xl border border-black/5 italic">
                     {service.sisterConcern}
                   </p>
                 )}
@@ -177,13 +172,13 @@ export default function OurServicesHub() {
 
               <div className="lg:w-1/3 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-gray-100 pt-6 lg:pt-0 lg:pl-8">
                 <div>
-                  <h3 className="text-xs font-mono font-bold uppercase tracking-widest text-gray-400 mb-3">
+                  <h3 className="text-xs font-sans font-bold uppercase tracking-widest text-gray-400 mb-3">
                     Core Offerings:
                   </h3>
                   <ul className="space-y-2 mb-6">
                     {service.capabilities.map((cap, cIdx) => (
-                      <li key={cIdx} className="flex items-start gap-2 text-xs sm:text-sm text-gray-700">
-                        <CheckCircle2 className="w-4 h-4 text-[#1A3013] shrink-0 mt-0.5" />
+                      <li key={cIdx} className="flex items-start gap-2 text-xs sm:text-sm text-[#333333]">
+                        <CheckCircle2 className="w-4 h-4 text-[#111111] shrink-0 mt-0.5" />
                         <span>{cap}</span>
                       </li>
                     ))}
@@ -192,19 +187,19 @@ export default function OurServicesHub() {
 
                 <Link
                   href={service.href}
-                  className="inline-flex items-center justify-center gap-2 bg-[#1A3013] text-white py-3.5 px-6 rounded-xl text-xs font-bold uppercase tracking-wider hover:bg-black transition-colors shadow-md"
+                  className="inline-flex items-center justify-center gap-2 bg-[#1A3013] text-white py-3.5 px-6 rounded-xl text-xs font-bold uppercase tracking-wider hover:bg-black shadow-md"
                 >
                   <span>Explore Details</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
-            </motion.article>
+            </article>
           ))}
         </section>
 
         {/* CTA */}
         <section className="bg-[#1A3013] text-white p-10 md:p-14 rounded-3xl text-center space-y-4">
-          <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tight font-black">
+          <h2 className="text-lg sm:text-xl font-bold uppercase tracking-tight font-bold">
             Ready to transform your manufacturing operations?
           </h2>
           <p className="text-white/80 max-w-2xl mx-auto text-base">
@@ -213,7 +208,7 @@ export default function OurServicesHub() {
           <div className="pt-2">
             <Link
               href="/contact-us"
-              className="inline-flex items-center gap-2 bg-white text-[#1A3013] px-8 py-3.5 rounded-xl font-bold uppercase tracking-wider hover:bg-gray-100 transition-colors text-xs shadow-xl"
+              className="inline-flex items-center gap-2 bg-white text-[#111111] px-8 py-3.5 rounded-xl font-bold uppercase tracking-wider hover:bg-gray-100 text-xs shadow-xl"
             >
               <span>Talk to our team →</span>
             </Link>

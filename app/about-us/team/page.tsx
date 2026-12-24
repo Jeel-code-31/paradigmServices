@@ -1,6 +1,5 @@
 "use client";
 
-import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 import React from "react";
 import {
@@ -65,7 +64,7 @@ const team: TeamMember[] = [
     name: "Nagesh S. Walimbe",
     role: "Ex-Director & Mentor – Paradigm Services Pvt. Ltd. | Founder Chairman – Zen Consultech Pvt. Ltd. (Zen Group)",
     shortBio: "Industry veteran with over 40 years of experience in process engineering, manufacturing facility design and project execution.",
-    img: "/team/NS.png",
+    img: "/Team/NS.png",
     education: ["B.Tech. (Chemical Engineering), IIT Bombay"],
     qualifications: [
       "Ex-Director & Mentor – Paradigm Services Pvt. Ltd.",
@@ -228,16 +227,16 @@ export default function TeamPage() {
   const [selectedMember, setSelectedMember] = useState<TeamMember | null>(null);
 
   return (
-    <main className="min-h-screen bg-white text-[#1A3013] font-afaca">
+    <main className="min-h-screen bg-white text-[#111111] font-sans">
 
       {/* HEADER SECTION */}
       <section className="py-16 md:py-20 bg-[#fbfcf9] border-b border-black/5">
         <div className="max-w-7xl mx-auto px-6 md:px-12 text-center">
-          <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-black text-[#1A3013] leading-none tracking-tighter uppercase font-black">
+          <div>
+            <h1 className="text-lg sm:text-xl font-bold text-[#111111] leading-none tracking-tighter uppercase font-bold">
               Our Team
             </h1>
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -247,7 +246,7 @@ export default function TeamPage() {
           {team.map((member) => (
             <article
               key={member.name}
-              className="bg-white rounded-3xl border-2 border-black/10 hover:border-[#1A3013] overflow-hidden transition-all duration-300 hover:shadow-2xl flex flex-col md:flex-row group"
+              className="bg-white rounded-3xl border-2 border-black/10 hover:border-[#1A3013] overflow-hidden flex flex-col md:flex-row group"
             >
               {/* Left Side: Photo & Badges */}
               <div className="w-full md:w-80 lg:w-96 shrink-0 p-6 lg:p-8 flex flex-col justify-between items-center border-b md:border-b-0 md:border-r border-black/10">
@@ -257,7 +256,7 @@ export default function TeamPage() {
                     <img
                       src={member.img}
                       alt="Image not Found"
-                      className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                      className="w-full h-full object-cover object-top"
                     />
                   </div>
 
@@ -266,7 +265,7 @@ export default function TeamPage() {
                     {member.milestones.map((m, mIdx) => (
                       <span
                         key={mIdx}
-                        className="text-[11px] font-bold text-[#1A3013] bg-white/90 px-3 py-1 rounded-full border border-black/10 shadow-xs text-center"
+                        className="text-[11px] font-bold text-[#111111] bg-white/90 px-3 py-1 rounded-full border border-black/10 shadow-xs text-center"
                       >
                         {m}
                       </span>
@@ -279,10 +278,10 @@ export default function TeamPage() {
               <div className="p-6 md:p-8 lg:p-10 flex-1 flex flex-col justify-between space-y-6">
                 <div className="space-y-4">
                   <div>
-                    <h2 className="text-2xl sm:text-3xl font-black text-[#1A3013] uppercase tracking-tight">
+                    <h2 className="text-lg sm:text-xl font-bold text-[#111111] uppercase tracking-tight">
                       {member.name}
                     </h2>
-                    <p className="text-xs sm:text-sm font-bold text-[#2d5a27] leading-relaxed uppercase tracking-wider mt-1.5">
+                    <p className="text-xs sm:text-sm font-bold text-[#2e7d32] leading-relaxed uppercase tracking-wider mt-1.5">
                       {member.role}
                     </p>
                   </div>
@@ -292,22 +291,22 @@ export default function TeamPage() {
                     {member.education.map((edu, eIdx) => (
                       <div
                         key={eIdx}
-                        className="inline-flex items-center gap-1.5 text-xs text-gray-700 font-semibold bg-[#f8faf5] px-3 py-1.5 rounded-lg border border-black/5"
+                        className="inline-flex items-center gap-1.5 text-xs text-[#333333] font-semibold bg-[#f8faf5] px-3 py-1.5 rounded-lg border border-black/5"
                       >
-                        <GraduationCap className="w-3.5 h-3.5 text-[#1A3013] shrink-0" />
+                        <GraduationCap className="w-3.5 h-3.5 text-[#111111] shrink-0" />
                         <span>{edu}</span>
                       </div>
                     ))}
                   </div>
 
                   {/* Short Bio */}
-                  <p className="text-sm sm:text-base text-gray-700 leading-relaxed pt-2 border-t border-gray-100 font-normal">
+                  <p className="text-sm sm:text-base text-[#333333] leading-relaxed pt-2 border-t border-gray-100 font-normal">
                     {member.shortBio}
                   </p>
 
                   {/* Leadership Focus */}
                   <div className="pt-2">
-                    <span className="text-[11px] font-mono font-bold text-gray-400 uppercase tracking-widest block mb-2">
+                    <span className="text-[11px] font-sans font-bold text-gray-400 uppercase tracking-widest block mb-2">
                       Leadership Focus
                     </span>
                     <div className="grid sm:grid-cols-2 gap-2">
@@ -316,7 +315,7 @@ export default function TeamPage() {
                           key={fIdx}
                           className="flex items-start gap-2 text-xs text-gray-800 bg-[#fbfcf9] p-2.5 rounded-xl border border-black/5"
                         >
-                          <CheckCircle2 className="w-3.5 h-3.5 text-[#1A3013] shrink-0 mt-0.5" />
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[#111111] shrink-0 mt-0.5" />
                           <span className="leading-snug">{focus}</span>
                         </div>
                       ))}
@@ -328,7 +327,7 @@ export default function TeamPage() {
                 <div className="pt-4 border-t border-gray-100 flex justify-end">
                   <button
                     onClick={() => setSelectedMember(member)}
-                    className="w-full sm:w-auto py-3 px-6 bg-[#1A3013]/5 hover:bg-[#1A3013] hover:text-white rounded-xl text-xs font-bold uppercase tracking-wider text-[#1A3013] transition-all flex items-center justify-center gap-2 border border-[#1A3013]/20 shadow-xs"
+                    className="w-full sm:w-auto py-3 px-6 bg-[#1A3013]/5 hover:bg-[#1A3013] hover:text-white rounded-xl text-xs font-bold uppercase tracking-wider text-[#111111] flex items-center justify-center gap-2 border border-[#1A3013]/20 shadow-xs"
                   >
                     <span>Read More</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -341,19 +340,13 @@ export default function TeamPage() {
       </section>
 
       {/* FULL BIO MODAL */}
-      <AnimatePresence>
+      
         {selectedMember && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
+          <div
             className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8 bg-black/70 backdrop-blur-sm"
             onClick={() => setSelectedMember(null)}
           >
-            <motion.div
-              initial={{ scale: 0.95, opacity: 0, y: 30 }}
-              animate={{ scale: 1, opacity: 1, y: 0 }}
-              exit={{ scale: 0.95, opacity: 0, y: 30 }}
+            <div
               className="bg-white w-full max-w-4xl max-h-[85vh] rounded-3xl shadow-2xl relative overflow-hidden flex flex-col"
               onClick={(e) => e.stopPropagation()}
             >
@@ -366,31 +359,31 @@ export default function TeamPage() {
                   />
                 </div>
                 <div className="flex-1 text-center sm:text-left">
-                  <h3 className="text-2xl md:text-3xl font-black text-[#1A3013] uppercase tracking-tight">
+                  <h3 className="text-lg sm:text-xl font-bold text-[#111111] uppercase tracking-tight">
                     {selectedMember.name}
                   </h3>
-                  <p className="text-xs sm:text-sm text-[#2d5a27] font-bold mt-1 leading-snug">
+                  <p className="text-xs sm:text-sm text-[#2e7d32] font-bold mt-1 leading-snug">
                     {selectedMember.role}
                   </p>
                 </div>
                 <button
                   onClick={() => setSelectedMember(null)}
-                  className="w-10 h-10 rounded-full bg-white border border-gray-200 flex items-center justify-center hover:bg-gray-100 transition-colors shrink-0"
+                  className="w-10 h-10 rounded-full bg-white border border-gray-200 flex items-center justify-center hover:bg-gray-100 shrink-0"
                 >
-                  <X className="w-5 h-5 text-gray-700" />
+                  <X className="w-5 h-5 text-[#333333]" />
                 </button>
               </div>
 
               <div className="p-6 md:p-10 overflow-y-auto space-y-8">
                 {/* Education */}
                 <div>
-                  <h4 className="text-xs font-mono font-bold tracking-widest uppercase text-gray-400 mb-3">
+                  <h4 className="text-xs font-sans font-bold tracking-widest uppercase text-gray-400 mb-3">
                     Education & Credentials
                   </h4>
                   <div className="space-y-1.5">
                     {selectedMember.education.map((edu, i) => (
-                      <p key={i} className="text-sm font-bold text-[#1A3013] flex items-center gap-2">
-                        <GraduationCap className="w-4 h-4 text-[#1A3013]" />
+                      <p key={i} className="text-sm font-bold text-[#111111] flex items-center gap-2">
+                        <GraduationCap className="w-4 h-4 text-[#111111]" />
                         <span>{edu}</span>
                       </p>
                     ))}
@@ -399,10 +392,10 @@ export default function TeamPage() {
 
                 {/* Professional Biography */}
                 <div>
-                  <h4 className="text-xs font-mono font-bold tracking-widest uppercase text-gray-400 mb-3">
+                  <h4 className="text-xs font-sans font-bold tracking-widest uppercase text-gray-400 mb-3">
                     Professional Biography
                   </h4>
-                  <div className="space-y-3 text-sm md:text-base text-gray-700 leading-relaxed">
+                  <div className="space-y-3 text-sm md:text-base text-[#333333] leading-relaxed">
                     {selectedMember.expertise.map((exp, i) => (
                       <p key={i}>{exp}</p>
                     ))}
@@ -411,23 +404,23 @@ export default function TeamPage() {
 
                 {/* Leadership Focus */}
                 <div>
-                  <h4 className="text-xs font-mono font-bold tracking-widest uppercase text-gray-400 mb-3">
+                  <h4 className="text-xs font-sans font-bold tracking-widest uppercase text-gray-400 mb-3">
                     Leadership Focus & Core Expertise
                   </h4>
                   <div className="grid sm:grid-cols-2 gap-2">
                     {selectedMember.leadershipFocus.map((focus, i) => (
                       <div key={i} className="flex items-start gap-2 bg-[#f8faf5] p-3 rounded-xl border border-gray-100 text-xs text-gray-800 font-medium">
-                        <CheckCircle2 className="w-4 h-4 text-[#1A3013] shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-4 h-4 text-[#111111] shrink-0 mt-0.5" />
                         <span>{focus}</span>
                       </div>
                     ))}
                   </div>
                 </div>
               </div>
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
         )}
-      </AnimatePresence>
+      
 
     </main>
   );
